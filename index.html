@@ -1257,23 +1257,6 @@
       URL.revokeObjectURL(url);
       showToast('Fichier index.html propre téléchargé (0 pseudo secret dans le code) !', 'success');
     }
-      const injectScript = document.createElement('script');
-      injectScript.textContent = `window.__EMBEDDED_TOURNAMENT_STATE__ = ${JSON.stringify(snapshot)};`;
-      const headClone = docClone.querySelector('head');
-      headClone.insertBefore(injectScript, headClone.firstChild);
-
-      const fullHtml = '<!DOCTYPE html>\n' + docClone.outerHTML;
-      const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'index.html';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('Fichier index.html téléchargé (compositions masquées purgées) !', 'success');
-    }
 
     function openShareModal() {
       const sanitizedTeams = state.teams.map(t => ({
