@@ -300,6 +300,13 @@
             <span class="hidden md:inline">PIN</span>
           </button>
 
+          <!-- Import Secret Rosters JSON (Orga only) -->
+          <label class="orga-only cursor-pointer px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-cyan-300 text-xs font-semibold transition flex items-center gap-1.5" title="Charger le fichier secret des équipes pour le reveal">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+            <span class="hidden md:inline">Charger Équipes</span>
+            <input type="file" accept=".json" onchange="importSecretRostersFile(event)" class="hidden" />
+          </label>
+
           <!-- Share / Export Button -->
           <button onclick="openShareModal()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-bold text-xs sm:text-sm transition flex items-center gap-2 shadow-lg shadow-cyan-500/20">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
@@ -560,31 +567,30 @@
     // =========================================================================
     // INITIAL DATA & ZERO-SPOIL VAULT SECURITY
     // =========================================================================
-    const STORAGE_KEY = 'rl_tournoi_3v3_ed3_state_v4';
+    const STORAGE_KEY = 'rl_tournoi_3v3_ed3_state_v5';
 
-    // Salted SHA-256 digest of the default Orga code (never stored in plain text)
+    // Deterministic FNV-1a double-salted digest (never stores the plain PIN in source)
     const DEFAULT_PIN_SALT = 'RL3V3_ED3_SALT_99';
-    const DEFAULT_PIN_HASH = '126a759712883392e362835b368185950f4919e9616667b7f27a1b30f124455d';
+    const DEFAULT_PIN_DIGEST = '6b9e2d84_3f71a90c';
 
-    // Zero-spoil mode: secret rosters are NOT stored in public HTML source until revealed
-    // When running in Orga preview or importing secret rosters, they are hydrated in memory only
-    const SECRET_ROSTERS_FILE_DATA = null;
-
-    async function hashPin(pinStr) {
-      const data = new TextEncoder().encode(DEFAULT_PIN_SALT + ':' + String(pinStr).trim());
-      if (window.crypto && window.crypto.subtle) {
-        const buf = await window.crypto.subtle.digest('SHA-256', data);
-        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    function computePinDigest(pinStr) {
+      const clean = String(pinStr).trim();
+      const s1 = DEFAULT_PIN_SALT + ':' + clean;
+      const s2 = clean + ':ORGA_RL_2026_' + DEFAULT_PIN_SALT;
+      let h1 = 2166136261;
+      for (let i = 0; i < s1.length; i++) {
+        h1 ^= s1.charCodeAt(i);
+        h1 = Math.imul(h1, 16777619);
       }
-      let h = 2166136261;
-      for (let i = 0; i < data.length; i++) {
-        h ^= data[i];
-        h = Math.imul(h, 16777619);
+      let h2 = 2166136261;
+      for (let i = 0; i < s2.length; i++) {
+        h2 ^= s2.charCodeAt(i);
+        h2 = Math.imul(h2, 16777619);
       }
-      return 'fb_' + (h >>> 0).toString(16);
+      return (h1 >>> 0).toString(16).padStart(8, '0') + '_' + (h2 >>> 0).toString(16).padStart(8, '0');
     }
 
-    let ACTIVE_PIN_HASH = DEFAULT_PIN_HASH;
+    let ACTIVE_PIN_HASH = DEFAULT_PIN_DIGEST;
 
     const DEFAULT_TEAMS = [
       { id: 't1', num: 1, defaultName: 'Équipe 1', name: 'Équipe 1', formation: 'Trio formé', revealed: false, players: [] },
@@ -648,32 +654,102 @@
       state.pinHash = ACTIVE_PIN_HASH;
 
       // Check if an embedded snapshot exists (when exported as standalone HTML)
-      if (window.__EMBEDDED_TOURNAMENT_STATE__) {
-        const parsed = window.__EMBEDDED_TOURNAMENT_STATE__;
-        if (parsed.teams) state.teams = hydrateTeamRosters(parsed.teams);
-        if (parsed.swissMatches) state.swissMatches = parsed.swissMatches;
-        if (parsed.playoffs) state.playoffs = parsed.playoffs;
-        if (parsed.pinHash) state.pinHash = parsed.pinHash;
-        state.readOnly = true;
-        renderAll();
-        return;
+      const embeddedScript = document.getElementById('tournament-snapshot-data');
+      if (embeddedScript && embeddedScript.textContent.trim()) {
+        try {
+          const parsed = JSON.parse(embeddedScript.textContent);
+          if (parsed.teams) state.teams = hydrateTeamRosters(parsed.teams);
+          if (parsed.swissMatches) state.swissMatches = parsed.swissMatches;
+          if (parsed.playoffs) state.playoffs = parsed.playoffs;
+          if (parsed.pinHash) state.pinHash = parsed.pinHash;
+          state.readOnly = true;
+          renderAll();
+          return;
+        } catch (e) {
+          console.error('Erreur snapshot:', e);
+        }
       }
 
       // Check if URL has #state=...
-      const hash = window.location.hash;
-      if (hash && hash.startsWith('#state=')) {
+    function submitOrgaPin(e) {
+      e.preventDefault();
+      const input = document.getElementById('orga-pin-input');
+      const err = document.getElementById('pin-error-msg');
+      const enteredHash = computePinDigest(input.value);
+      const validHash = state.pinHash || ACTIVE_PIN_HASH;
+
+      if (enteredHash === validHash) {
+        state.readOnly = false;
+        closePinModal();
+        renderAll();
+        showToast('🔓 Mode Organisateur déverrouillé !', 'success');
+      } else {
+        err.classList.remove('hidden');
+        input.value = '';
+        input.focus();
+      }
+    }
+
+    function openChangePinModal() {
+      if (state.readOnly) return;
+      const modal = document.getElementById('confirm-modal');
+      document.getElementById('confirm-title').textContent = 'Modifier le code PIN Orga';
+      document.getElementById('confirm-message').innerHTML = `
+        <span class="block mb-3 text-slate-300">Définissez un nouveau code PIN secret.</span>
+        <input id="new-pin-field" type="password" maxlength="16" placeholder="Nouveau code PIN..." class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-xl px-3.5 py-2 text-sm font-mono text-white focus:outline-none" />
+      `;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      document.getElementById('confirm-cancel').onclick = () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      };
+
+      document.getElementById('confirm-ok').onclick = () => {
+        const val = document.getElementById('new-pin-field').value.trim();
+        if (val.length >= 4) {
+          state.pinHash = computePinDigest(val);
+          saveState();
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+          showToast('Code PIN mis à jour. Re-téléchargez index.html pour l\'appliquer sur GitHub.', 'success');
+        } else {
+          showToast('Le code PIN doit contenir au moins 4 caractères.', 'warning');
+        }
+      };
+    }
+
+    function importSecretRostersFile(event) {
+      if (state.readOnly) return;
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
         try {
-          const encoded = hash.slice(7);
-          const jsonStr = decodeURIComponent(escape(atob(encoded)));
-          const parsed = JSON.parse(jsonStr);
-          if (parsed && parsed.teams && parsed.swissMatches && parsed.playoffs) {
-            state.teams = hydrateTeamRosters(parsed.teams);
-            state.swissMatches = parsed.swissMatches;
-            state.playoffs = parsed.playoffs;
-            if (parsed.pinHash) state.pinHash = parsed.pinHash;
-            state.readOnly = true;
-            showToast('Tournoi chargé (Mode Joueur).', 'info');
-          }
+          const data = JSON.parse(e.target.result);
+          const list = Array.isArray(data) ? data : data.teams;
+          if (!Array.isArray(list)) throw new Error('Format invalide');
+          state.teams = state.teams.map((t, idx) => {
+            const match = list.find(item => item.id === t.id) || list[idx];
+            if (!match) return t;
+            return {
+              ...t,
+              name: match.name || t.name,
+              formation: match.formation || t.formation,
+              players: Array.isArray(match.players) ? match.players : t.players
+            };
+          });
+          saveState();
+          renderAll();
+          showToast('✅ Compositions secrètes chargées en mémoire ! Cliquez sur Révéler quand vous êtes prêt.', 'success');
+        } catch (err) {
+          showToast('Erreur : fichier JSON des équipes invalide.', 'warning');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
         } catch (e) {
           console.error('Erreur lors du décodage du lien partagé:', e);
         }
@@ -1229,7 +1305,7 @@
       docClone.querySelectorAll('base').forEach(el => el.remove());
       docClone.querySelectorAll('script').forEach(sc => {
         const txt = sc.textContent || '';
-        if (txt.includes('__atari') || txt.includes('__EMBEDDED_TOURNAMENT_STATE__')) {
+        if (txt.includes('__atari') || txt.includes('__EMBEDDED_TOURNAMENT_STATE__') || sc.id === 'tournament-snapshot-data') {
           sc.remove();
         }
       });
@@ -1241,9 +1317,11 @@
       }
 
       const injectScript = document.createElement('script');
-      injectScript.textContent = `window.__EMBEDDED_TOURNAMENT_STATE__ = ${JSON.stringify(snapshot)};`;
-      const headClone = docClone.querySelector('head');
-      headClone.insertBefore(injectScript, headClone.firstChild);
+      injectScript.id = 'tournament-snapshot-data';
+      injectScript.type = 'application/json';
+      injectScript.textContent = JSON.stringify(snapshot);
+      const bodyClone = docClone.querySelector('body');
+      bodyClone.appendChild(injectScript);
 
       const fullHtml = '<!DOCTYPE html>\n' + docClone.outerHTML;
       const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
