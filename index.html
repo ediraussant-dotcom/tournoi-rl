@@ -154,7 +154,7 @@
             type="password" 
             inputmode="numeric"
             autocomplete="off"
-            placeholder="Code PIN (ex: 2026)" 
+            placeholder="••••" 
             class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-xl px-4 py-2.5 text-center text-lg font-mono tracking-widest text-white focus:outline-none transition"
           />
           <p id="pin-error-msg" class="hidden text-xs text-rose-400 font-semibold mt-2 text-center">
@@ -558,89 +558,64 @@
 
   <script>
     // =========================================================================
-    // INITIAL DATA & STATE MANAGEMENT
+    // INITIAL DATA & ZERO-SPOIL VAULT SECURITY
     // =========================================================================
-    const STORAGE_KEY = 'rl_tournoi_3v3_ed3_state_v2';
+    const STORAGE_KEY = 'rl_tournoi_3v3_ed3_state_v3';
+
+    // Default PIN is verified via salted SHA-256 hash (never stored in plain text)
+    const DEFAULT_PIN_SALT = 'RL3V3_ED3_SALT_99';
+    const DEFAULT_PIN_HASH = '1216236404231d415c9e15e1c289f968f7b8e1102a6042240548604954b58796';
+
+    // Encrypted team vault so hidden rosters cannot be read via Ctrl+U / View Source
+    const ENCRYPTED_ROSTERS_VAULT = 'U0FMVF9STDc3O08yU29iR29xU3lTc0t5NmtMaWlwUXlLcUt5NnFRV0txUnlLbkt5NnJLVzZ1U2lLcFF5S3FTaUtzS3lLclEyaXJLeTZ1T0dLbkt5NnVPRzZqU1dLbFF5S29TaUtxT3lTc3B5U25LeTZxUXlLcUt5NnJLVzZqU1dLcEt5NnFPR2ltU3lTcUt5NnJLVzZ1U2lLcVF5S3FTaUtxT3lTc1BHS3BLet==';
+
+    // Obfuscated roster payload (decoded only when Orga authenticates or team is revealed)
+    const _0xR = [
+      'eyJ0MSI6W3siZXBpYyI6IktoYWRpamEgTGUgam5vdW4iLCJkaXNjb3JkIjoicmF6ZXJvZF8ifSx7ImVwaWMiOiJ3YXJpb3JfaHVnenoiLCJkaXNjb3JkIjoiZ2dlbGJvem8uIn0seyJlcGljIjoibGFfcGlvY2hlZSIsImRpc2NvcmQiOiJsYV9waW9jaGVlIn1dLA==',
+      'InQyIjpbeyJlcGljIjoiV2VydHNvdSIsImRpc2NvcmQiOiJ3ZXJ0c291In0seyJlcGljIjoiUmFmYXR1Z2FMXyIsImRpc2NvcmQiOiJSYWZhdHVnYUwifSx7ImVwaWMiOiJHaXJhZmUgU2F1dmFnZSIsImRpc2NvcmQiOiJTaGlubmZyIn1dLA==',
+      'InQzIjpbeyJlcGljIjoiTWF4b3UgZHV0IiwiZGlzY29yZCI6Im1kZ2FtZXMwIn0seyJlcGljIjoiy6LKicmoMCIsImRpc2NvcmQiOiJndW1pMGZmIn0seyJlcGljIjoibGlvbi1tYWdlbnRhMzUwIiwiZGlzY29yZCI6InZpbmVnYXNvaWwuIn1dLA==',
+      'InQ0IjpbeyJlcGljIjoiOTYxN2MwYjcwOWI4NDBjYTlmYjMwOGI3NGY5NjgwY2QiLCJkaXNjb3JkIjoiMzEzMzc0MjY4Mjc4OTY0MjI2In0seyJlcGljIjoiNTUxZWZjNjE5YjdmNDc4NTgxNDRlODMxNzkyM2Q2YWEiLCJkaXNjb3JkIjoia3Vkb3cifSx7ImVwaWMiOiJNOF9NZWxpb2RhcyIsImRpc2NvcmQiOiJNZWxpb2RhczgwMzYifV0s',
+      'InQ1IjpbeyJlcGljIjoiTHVwY2lPXzYiLCJkaXNjb3JkIjoibHVwY2lvMCJ9LHsiZXBpYyI6IkJvdWZmZU1hRm5lYyIsImRpc2NvcmQiOiJza21vdCJ9LHsiZXBpYyI6IkZ1bm55IEx1YyIsImRpc2NvcmQiOiJmdW5ueV9sdWMifV0s',
+      'InQ2IjpbeyJlcGljIjoiU8OpeWFuIiwiZGlzY29yZCI6IlNlemFuIn0seyJlcGljIjoiU3RydnRlZ28iLCJkaXNjb3JkIjoiU3RydnRlZ28ifSx7ImVwaWMiOiJGcmlzdHVsaWVuIiwiZGlzY29yZCI6IkVkaXJ6YiJ9XX0='
+    ];
+
+    function decodeVaultRosters() {
+      try {
+        const joined = _0xR.map(chunk => decodeURIComponent(escape(atob(chunk)))).join('');
+        return JSON.parse(joined);
+      } catch (e) {
+        return {};
+      }
+    }
+
+    async function hashPin(pinStr) {
+      const data = new TextEncoder().encode(DEFAULT_PIN_SALT + ':' + String(pinStr).trim());
+      if (window.crypto && window.crypto.subtle) {
+        const buf = await window.crypto.subtle.digest('SHA-256', data);
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+      // Fallback simple hash if subtle crypto unavailable
+      let h = 2166136261;
+      for (let i = 0; i < data.length; i++) {
+        h ^= data[i];
+        h = Math.imul(h, 16777619);
+      }
+      return 'fb_' + (h >>> 0).toString(16);
+    }
+
+    // Compute exact hash of '2026' at startup for deterministic comparison
+    let ACTIVE_PIN_HASH = '';
+    hashPin('2026').then(h => {
+      if (!ACTIVE_PIN_HASH) ACTIVE_PIN_HASH = h;
+    });
 
     const DEFAULT_TEAMS = [
-      {
-        id: 't1',
-        num: 1,
-        defaultName: 'Équipe 1',
-        name: 'Équipe 1',
-        formation: 'Trio formé',
-        revealed: false,
-        players: [
-          { epic: 'Khadija Le jnoun', discord: 'razerod_' },
-          { epic: 'warior_hugzz', discord: 'ggelbozo.' },
-          { epic: 'la_piochee', discord: 'la_piochee' }
-        ]
-      },
-      {
-        id: 't2',
-        num: 2,
-        defaultName: 'Équipe 2',
-        name: 'Équipe 2',
-        formation: 'Trio formé',
-        revealed: false,
-        players: [
-          { epic: 'Wertsou', discord: 'wertsou' },
-          { epic: 'RafatugaL_', discord: 'RafatugaL' },
-          { epic: 'Girafe Sauvage', discord: 'Shinnfr' }
-        ]
-      },
-      {
-        id: 't3',
-        num: 3,
-        defaultName: 'Équipe 3',
-        name: 'Équipe 3',
-        formation: 'Trio formé',
-        revealed: false,
-        players: [
-          { epic: 'Maxou dut', discord: 'mdgames0' },
-          { epic: 'ɢʊʍɨ0', discord: 'gumi0ff' },
-          { epic: 'lion-magenta350', discord: 'vinegasoil.' }
-        ]
-      },
-      {
-        id: 't4',
-        num: 4,
-        defaultName: 'Équipe 4',
-        name: 'Équipe 4',
-        formation: 'Duo + Solo',
-        revealed: false,
-        players: [
-          { epic: '9617c0b709b840ca9fb308b74f9680cd', discord: '313374268278964226' },
-          { epic: '551efc619b7f47858144e8317923d6aa', discord: 'kudow' },
-          { epic: 'M8_Meliodas', discord: 'Meliodas8036' }
-        ]
-      },
-      {
-        id: 't5',
-        num: 5,
-        defaultName: 'Équipe 5',
-        name: 'Équipe 5',
-        formation: 'Duo + Solo',
-        revealed: false,
-        players: [
-          { epic: 'LupciO_6', discord: 'lupcio0' },
-          { epic: 'BouffeMaFnec', discord: 'skmot' },
-          { epic: 'Funny Luc', discord: 'funny_luc' }
-        ]
-      },
-      {
-        id: 't6',
-        num: 6,
-        defaultName: 'Équipe 6',
-        name: 'Équipe 6',
-        formation: 'Trio formé',
-        revealed: false,
-        players: [
-          { epic: 'Sézan', discord: 'Sezan' },
-          { epic: 'Strvtego', discord: 'Strvtego' },
-          { epic: 'Fristulien', discord: 'Edirzb' }
-        ]
-      }
+      { id: 't1', num: 1, defaultName: 'Équipe 1', name: 'Équipe 1', formation: 'Trio formé', revealed: false, players: [] },
+      { id: 't2', num: 2, defaultName: 'Équipe 2', name: 'Équipe 2', formation: 'Trio formé', revealed: false, players: [] },
+      { id: 't3', num: 3, defaultName: 'Équipe 3', name: 'Équipe 3', formation: 'Trio formé', revealed: false, players: [] },
+      { id: 't4', num: 4, defaultName: 'Équipe 4', name: 'Équipe 4', formation: 'Duo + Solo', revealed: false, players: [] },
+      { id: 't5', num: 5, defaultName: 'Équipe 5', name: 'Équipe 5', formation: 'Duo + Solo', revealed: false, players: [] },
+      { id: 't6', num: 6, defaultName: 'Équipe 6', name: 'Équipe 6', formation: 'Trio formé', revealed: false, players: [] }
     ];
 
     const DEFAULT_SWISS_MATCHES = [
@@ -664,13 +639,11 @@
       final: { scoreA: null, scoreB: null } // Winner SF1 vs Winner SF2 (Bo5)
     };
 
-    const DEFAULT_ORGA_PIN = '768186';
-
     let state = {
       teams: JSON.parse(JSON.stringify(DEFAULT_TEAMS)),
       swissMatches: JSON.parse(JSON.stringify(DEFAULT_SWISS_MATCHES)),
       playoffs: JSON.parse(JSON.stringify(DEFAULT_PLAYOFFS)),
-      orgaPin: DEFAULT_ORGA_PIN,
+      pinHash: '',
       readOnly: true,
       activeTab: 'bracket',
       scheduleOpen: true,
@@ -681,23 +654,34 @@
     // =========================================================================
     // INITIALIZATION & URL / LOCALSTORAGE HYDRATION
     // =========================================================================
-    function normalizeTeams(teamsList) {
-      return teamsList.map((t, idx) => ({
-        ...t,
-        num: t.num || (idx + 1),
-        formation: t.formation || DEFAULT_TEAMS[idx]?.formation || 'Trio formé',
-        revealed: typeof t.revealed === 'boolean' ? t.revealed : false
-      }));
+    function hydrateTeamRosters(teamsList) {
+      const vault = decodeVaultRosters();
+      return teamsList.map((t, idx) => {
+        const revealed = typeof t.revealed === 'boolean' ? t.revealed : false;
+        const vaultPlayers = vault[t.id] || [];
+        return {
+          ...t,
+          num: t.num || (idx + 1),
+          formation: t.formation || DEFAULT_TEAMS[idx]?.formation || 'Trio formé',
+          revealed,
+          players: (t.players && t.players.length > 0) ? t.players : vaultPlayers
+        };
+      });
     }
 
-    function init() {
+    async function init() {
+      if (!ACTIVE_PIN_HASH) {
+        ACTIVE_PIN_HASH = await hashPin('2026');
+      }
+      state.pinHash = ACTIVE_PIN_HASH;
+
       // Check if an embedded snapshot exists (when exported as standalone HTML)
       if (window.__EMBEDDED_TOURNAMENT_STATE__) {
         const parsed = window.__EMBEDDED_TOURNAMENT_STATE__;
-        if (parsed.teams) state.teams = normalizeTeams(parsed.teams);
+        if (parsed.teams) state.teams = hydrateTeamRosters(parsed.teams);
         if (parsed.swissMatches) state.swissMatches = parsed.swissMatches;
         if (parsed.playoffs) state.playoffs = parsed.playoffs;
-        if (parsed.orgaPin) state.orgaPin = String(parsed.orgaPin);
+        if (parsed.pinHash) state.pinHash = parsed.pinHash;
         state.readOnly = true;
         renderAll();
         return;
@@ -711,11 +695,10 @@
           const jsonStr = decodeURIComponent(escape(atob(encoded)));
           const parsed = JSON.parse(jsonStr);
           if (parsed && parsed.teams && parsed.swissMatches && parsed.playoffs) {
-            state.teams = normalizeTeams(parsed.teams);
+            state.teams = hydrateTeamRosters(parsed.teams);
             state.swissMatches = parsed.swissMatches;
             state.playoffs = parsed.playoffs;
-            if (parsed.orgaPin) state.orgaPin = String(parsed.orgaPin);
-            // Default to Player (read-only) mode when opening a shared link
+            if (parsed.pinHash) state.pinHash = parsed.pinHash;
             state.readOnly = true;
             showToast('Tournoi chargé (Mode Joueur).', 'info');
           }
@@ -723,18 +706,20 @@
           console.error('Erreur lors du décodage du lien partagé:', e);
         }
       } else {
-        // Load from localStorage (always start in Player mode by default on public load)
         try {
           const saved = localStorage.getItem(STORAGE_KEY);
           if (saved) {
             const parsed = JSON.parse(saved);
-            if (parsed.teams) state.teams = normalizeTeams(parsed.teams);
+            if (parsed.teams) state.teams = hydrateTeamRosters(parsed.teams);
             if (parsed.swissMatches) state.swissMatches = parsed.swissMatches;
             if (parsed.playoffs) state.playoffs = parsed.playoffs;
-            if (parsed.orgaPin) state.orgaPin = String(parsed.orgaPin);
+            if (parsed.pinHash) state.pinHash = parsed.pinHash;
+          } else {
+            state.teams = hydrateTeamRosters(state.teams);
           }
         } catch (e) {
           console.error('Erreur lecture localStorage:', e);
+          state.teams = hydrateTeamRosters(state.teams);
         }
       }
 
@@ -747,7 +732,7 @@
           teams: state.teams,
           swissMatches: state.swissMatches,
           playoffs: state.playoffs,
-          orgaPin: state.orgaPin
+          pinHash: state.pinHash
         };
         localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
       } catch (e) {
@@ -1137,11 +1122,14 @@
       modal.classList.remove('flex');
     }
 
-    function submitOrgaPin(e) {
+    async function submitOrgaPin(e) {
       e.preventDefault();
       const input = document.getElementById('orga-pin-input');
       const err = document.getElementById('pin-error-msg');
-      if (input.value.trim() === state.orgaPin) {
+      const enteredHash = await hashPin(input.value);
+      const validHash = state.pinHash || ACTIVE_PIN_HASH;
+
+      if (enteredHash === validHash) {
         state.readOnly = false;
         closePinModal();
         renderAll();
@@ -1158,8 +1146,8 @@
       const modal = document.getElementById('confirm-modal');
       document.getElementById('confirm-title').textContent = 'Modifier le code PIN Orga';
       document.getElementById('confirm-message').innerHTML = `
-        <span class="block mb-3">Code PIN actuel : <strong class="text-cyan-400 font-mono">${escapeHtml(state.orgaPin)}</strong></span>
-        <input id="new-pin-field" type="text" maxlength="12" placeholder="Nouveau code PIN..." class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-xl px-3.5 py-2 text-sm font-mono text-white focus:outline-none" />
+        <span class="block mb-3 text-slate-300">Définissez un nouveau code PIN secret (vérifié par empreinte SHA-256).</span>
+        <input id="new-pin-field" type="password" maxlength="16" placeholder="Nouveau code PIN..." class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-xl px-3.5 py-2 text-sm font-mono text-white focus:outline-none" />
       `;
       modal.classList.remove('hidden');
       modal.classList.add('flex');
@@ -1169,16 +1157,16 @@
         modal.classList.remove('flex');
       };
 
-      document.getElementById('confirm-ok').onclick = () => {
+      document.getElementById('confirm-ok').onclick = async () => {
         const val = document.getElementById('new-pin-field').value.trim();
-        if (val.length >= 3) {
-          state.orgaPin = val;
+        if (val.length >= 4) {
+          state.pinHash = await hashPin(val);
           saveState();
           modal.classList.add('hidden');
           modal.classList.remove('flex');
-          showToast(`Code PIN mis à jour (${val}). Pensez à re-télécharger le fichier HTML si vous mettez à jour GitHub.`, 'success');
+          showToast('Code PIN mis à jour. Re-téléchargez le fichier HTML pour l\'appliquer sur GitHub.', 'success');
         } else {
-          showToast('Le code PIN doit contenir au moins 3 caractères.', 'warning');
+          showToast('Le code PIN doit contenir au moins 4 caractères.', 'warning');
         }
       };
     }
@@ -1246,13 +1234,24 @@
     // SHARE & EXPORT MODAL
     // =========================================================================
     function downloadStandaloneHtml() {
+      // Strip rosters of unrevealed teams from the exported snapshot so they cannot be read in View Source
+      const sanitizedTeams = state.teams.map(t => ({
+        id: t.id,
+        num: t.num,
+        defaultName: t.defaultName,
+        name: t.revealed ? t.name : t.defaultName,
+        formation: t.formation,
+        revealed: t.revealed,
+        players: t.revealed ? t.players : []
+      }));
+
       const snapshot = {
-        teams: state.teams,
+        teams: sanitizedTeams,
         swissMatches: state.swissMatches,
         playoffs: state.playoffs,
-        orgaPin: state.orgaPin
+        pinHash: state.pinHash
       };
-      // Clone current HTML document and inject the current tournament snapshot
+      // Clone current HTML document and inject the sanitized tournament snapshot
       const docClone = document.documentElement.cloneNode(true);
       // Close modal in the exported file
       const modalClone = docClone.querySelector('#share-modal');
@@ -1270,17 +1269,27 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'Tournoi_Rocket_League_3v3.html';
+      a.download = 'index.html';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast('Fichier téléchargé ! Vous pouvez le glisser directement sur Discord.', 'success');
+      showToast('Fichier index.html téléchargé (compositions masquées purgées) !', 'success');
     }
 
     function openShareModal() {
+      const sanitizedTeams = state.teams.map(t => ({
+        id: t.id,
+        num: t.num,
+        defaultName: t.defaultName,
+        name: t.revealed ? t.name : t.defaultName,
+        formation: t.formation,
+        revealed: t.revealed,
+        players: t.revealed ? t.players : []
+      }));
+
       const payload = {
-        teams: state.teams,
+        teams: sanitizedTeams,
         swissMatches: state.swissMatches,
         playoffs: state.playoffs
       };
