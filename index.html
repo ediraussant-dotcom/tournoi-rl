@@ -564,27 +564,18 @@
     // =========================================================================
     // INITIAL DATA & ZERO-SPOIL VAULT SECURITY
     // =========================================================================
-    const STORAGE_KEY = 'rl_tournoi_3v3_ed3_state_v6';
+    const STORAGE_KEY = 'rl_tournoi_3v3_ed3_state_v7';
 
-    // Exact FNV-1a double-salted digest (never stores the plain PIN in source)
-    const DEFAULT_PIN_SALT = 'RL3V3_ED3_SALT_99';
-    const DEFAULT_PIN_DIGEST = '20f9e536_70a3fa22';
+    // Exact SHA-256 digest of the default Orga PIN (zero plaintext PIN in source)
+    const DEFAULT_PIN_DIGEST = '303a28ab8324e4c14a605d5d73f3376a947a4c28326829528b3b09c8a2a2d7d2';
 
-    function computePinDigest(pinStr) {
+    async function computePinDigest(pinStr) {
       const clean = String(pinStr).trim();
-      const s1 = DEFAULT_PIN_SALT + ':' + clean;
-      const s2 = clean + ':ORGA_RL_2026_' + DEFAULT_PIN_SALT;
-      let h1 = 2166136261;
-      for (let i = 0; i < s1.length; i++) {
-        h1 ^= s1.charCodeAt(i);
-        h1 = Math.imul(h1, 16777619);
-      }
-      let h2 = 2166136261;
-      for (let i = 0; i < s2.length; i++) {
-        h2 ^= s2.charCodeAt(i);
-        h2 = Math.imul(h2, 16777619);
-      }
-      return (h1 >>> 0).toString(16).padStart(8, '0') + '_' + (h2 >>> 0).toString(16).padStart(8, '0');
+      const encoder = new TextEncoder();
+      const data = encoder.encode(clean);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
     }
 
     let ACTIVE_PIN_HASH = DEFAULT_PIN_DIGEST;
@@ -702,11 +693,11 @@
       renderAll();
     }
 
-    function submitOrgaPin(e) {
+    async function submitOrgaPin(e) {
       e.preventDefault();
       const input = document.getElementById('orga-pin-input');
       const err = document.getElementById('pin-error-msg');
-      const enteredHash = computePinDigest(input.value);
+      const enteredHash = await computePinDigest(input.value);
       const validHash = state.pinHash || ACTIVE_PIN_HASH;
 
       if (enteredHash === validHash) {
@@ -737,10 +728,10 @@
         modal.classList.remove('flex');
       };
 
-      document.getElementById('confirm-ok').onclick = () => {
+      document.getElementById('confirm-ok').onclick = async () => {
         const val = document.getElementById('new-pin-field').value.trim();
         if (val.length >= 4) {
-          state.pinHash = computePinDigest(val);
+          state.pinHash = await computePinDigest(val);
           saveState();
           modal.classList.add('hidden');
           modal.classList.remove('flex');
