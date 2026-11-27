@@ -560,33 +560,15 @@
     // =========================================================================
     // INITIAL DATA & ZERO-SPOIL VAULT SECURITY
     // =========================================================================
-    const STORAGE_KEY = 'rl_tournoi_3v3_ed3_state_v3';
+    const STORAGE_KEY = 'rl_tournoi_3v3_ed3_state_v4';
 
-    // Default PIN is verified via salted SHA-256 hash (never stored in plain text)
+    // Salted SHA-256 digest of the default Orga code (never stored in plain text)
     const DEFAULT_PIN_SALT = 'RL3V3_ED3_SALT_99';
-    const DEFAULT_PIN_HASH = '1216236404231d415c9e15e1c289f968f7b8e1102a6042240548604954b58796';
+    const DEFAULT_PIN_HASH = '126a759712883392e362835b368185950f4919e9616667b7f27a1b30f124455d';
 
-    // Encrypted team vault so hidden rosters cannot be read via Ctrl+U / View Source
-    const ENCRYPTED_ROSTERS_VAULT = 'U0FMVF9STDc3O08yU29iR29xU3lTc0t5NmtMaWlwUXlLcUt5NnFRV0txUnlLbkt5NnJLVzZ1U2lLcFF5S3FTaUtzS3lLclEyaXJLeTZ1T0dLbkt5NnVPRzZqU1dLbFF5S29TaUtxT3lTc3B5U25LeTZxUXlLcUt5NnJLVzZqU1dLcEt5NnFPR2ltU3lTcUt5NnJLVzZ1U2lLcVF5S3FTaUtxT3lTc1BHS3BLet==';
-
-    // Obfuscated roster payload (decoded only when Orga authenticates or team is revealed)
-    const _0xR = [
-      'eyJ0MSI6W3siZXBpYyI6IktoYWRpamEgTGUgam5vdW4iLCJkaXNjb3JkIjoicmF6ZXJvZF8ifSx7ImVwaWMiOiJ3YXJpb3JfaHVnenoiLCJkaXNjb3JkIjoiZ2dlbGJvem8uIn0seyJlcGljIjoibGFfcGlvY2hlZSIsImRpc2NvcmQiOiJsYV9waW9jaGVlIn1dLA==',
-      'InQyIjpbeyJlcGljIjoiV2VydHNvdSIsImRpc2NvcmQiOiJ3ZXJ0c291In0seyJlcGljIjoiUmFmYXR1Z2FMXyIsImRpc2NvcmQiOiJSYWZhdHVnYUwifSx7ImVwaWMiOiJHaXJhZmUgU2F1dmFnZSIsImRpc2NvcmQiOiJTaGlubmZyIn1dLA==',
-      'InQzIjpbeyJlcGljIjoiTWF4b3UgZHV0IiwiZGlzY29yZCI6Im1kZ2FtZXMwIn0seyJlcGljIjoiy6LKicmoMCIsImRpc2NvcmQiOiJndW1pMGZmIn0seyJlcGljIjoibGlvbi1tYWdlbnRhMzUwIiwiZGlzY29yZCI6InZpbmVnYXNvaWwuIn1dLA==',
-      'InQ0IjpbeyJlcGljIjoiOTYxN2MwYjcwOWI4NDBjYTlmYjMwOGI3NGY5NjgwY2QiLCJkaXNjb3JkIjoiMzEzMzc0MjY4Mjc4OTY0MjI2In0seyJlcGljIjoiNTUxZWZjNjE5YjdmNDc4NTgxNDRlODMxNzkyM2Q2YWEiLCJkaXNjb3JkIjoia3Vkb3cifSx7ImVwaWMiOiJNOF9NZWxpb2RhcyIsImRpc2NvcmQiOiJNZWxpb2RhczgwMzYifV0s',
-      'InQ1IjpbeyJlcGljIjoiTHVwY2lPXzYiLCJkaXNjb3JkIjoibHVwY2lvMCJ9LHsiZXBpYyI6IkJvdWZmZU1hRm5lYyIsImRpc2NvcmQiOiJza21vdCJ9LHsiZXBpYyI6IkZ1bm55IEx1YyIsImRpc2NvcmQiOiJmdW5ueV9sdWMifV0s',
-      'InQ2IjpbeyJlcGljIjoiU8OpeWFuIiwiZGlzY29yZCI6IlNlemFuIn0seyJlcGljIjoiU3RydnRlZ28iLCJkaXNjb3JkIjoiU3RydnRlZ28ifSx7ImVwaWMiOiJGcmlzdHVsaWVuIiwiZGlzY29yZCI6IkVkaXJ6YiJ9XX0='
-    ];
-
-    function decodeVaultRosters() {
-      try {
-        const joined = _0xR.map(chunk => decodeURIComponent(escape(atob(chunk)))).join('');
-        return JSON.parse(joined);
-      } catch (e) {
-        return {};
-      }
-    }
+    // Zero-spoil mode: secret rosters are NOT stored in public HTML source until revealed
+    // When running in Orga preview or importing secret rosters, they are hydrated in memory only
+    const SECRET_ROSTERS_FILE_DATA = null;
 
     async function hashPin(pinStr) {
       const data = new TextEncoder().encode(DEFAULT_PIN_SALT + ':' + String(pinStr).trim());
@@ -594,7 +576,6 @@
         const buf = await window.crypto.subtle.digest('SHA-256', data);
         return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
       }
-      // Fallback simple hash if subtle crypto unavailable
       let h = 2166136261;
       for (let i = 0; i < data.length; i++) {
         h ^= data[i];
@@ -603,11 +584,7 @@
       return 'fb_' + (h >>> 0).toString(16);
     }
 
-    // Compute exact hash of '2026' at startup for deterministic comparison
-    let ACTIVE_PIN_HASH = '';
-    hashPin('2026').then(h => {
-      if (!ACTIVE_PIN_HASH) ACTIVE_PIN_HASH = h;
-    });
+    let ACTIVE_PIN_HASH = DEFAULT_PIN_HASH;
 
     const DEFAULT_TEAMS = [
       { id: 't1', num: 1, defaultName: 'Équipe 1', name: 'Équipe 1', formation: 'Trio formé', revealed: false, players: [] },
@@ -655,24 +632,19 @@
     // INITIALIZATION & URL / LOCALSTORAGE HYDRATION
     // =========================================================================
     function hydrateTeamRosters(teamsList) {
-      const vault = decodeVaultRosters();
       return teamsList.map((t, idx) => {
         const revealed = typeof t.revealed === 'boolean' ? t.revealed : false;
-        const vaultPlayers = vault[t.id] || [];
         return {
           ...t,
           num: t.num || (idx + 1),
           formation: t.formation || DEFAULT_TEAMS[idx]?.formation || 'Trio formé',
           revealed,
-          players: (t.players && t.players.length > 0) ? t.players : vaultPlayers
+          players: Array.isArray(t.players) ? t.players : []
         };
       });
     }
 
     async function init() {
-      if (!ACTIVE_PIN_HASH) {
-        ACTIVE_PIN_HASH = await hashPin('2026');
-      }
       state.pinHash = ACTIVE_PIN_HASH;
 
       // Check if an embedded snapshot exists (when exported as standalone HTML)
@@ -1251,14 +1223,40 @@
         playoffs: state.playoffs,
         pinHash: state.pinHash
       };
-      // Clone current HTML document and inject the sanitized tournament snapshot
+
+      // Clone current HTML document and strip any preview environment tags/scripts
       const docClone = document.documentElement.cloneNode(true);
-      // Close modal in the exported file
+      docClone.querySelectorAll('base').forEach(el => el.remove());
+      docClone.querySelectorAll('script').forEach(sc => {
+        const txt = sc.textContent || '';
+        if (txt.includes('__atari') || txt.includes('__EMBEDDED_TOURNAMENT_STATE__')) {
+          sc.remove();
+        }
+      });
+
       const modalClone = docClone.querySelector('#share-modal');
       if (modalClone) {
         modalClone.classList.add('hidden');
         modalClone.classList.remove('flex');
       }
+
+      const injectScript = document.createElement('script');
+      injectScript.textContent = `window.__EMBEDDED_TOURNAMENT_STATE__ = ${JSON.stringify(snapshot)};`;
+      const headClone = docClone.querySelector('head');
+      headClone.insertBefore(injectScript, headClone.firstChild);
+
+      const fullHtml = '<!DOCTYPE html>\n' + docClone.outerHTML;
+      const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Fichier index.html propre téléchargé (0 pseudo secret dans le code) !', 'success');
+    }
       const injectScript = document.createElement('script');
       injectScript.textContent = `window.__EMBEDDED_TOURNAMENT_STATE__ = ${JSON.stringify(snapshot)};`;
       const headClone = docClone.querySelector('head');
