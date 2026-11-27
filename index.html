@@ -671,6 +671,40 @@
       }
 
       // Check if URL has #state=...
+      const hash = window.location.hash;
+      if (hash && hash.startsWith('#state=')) {
+        try {
+          const encoded = hash.slice(7);
+          const jsonStr = decodeURIComponent(escape(atob(encoded)));
+          const parsed = JSON.parse(jsonStr);
+          if (parsed.teams) state.teams = hydrateTeamRosters(parsed.teams);
+          if (parsed.swissMatches) state.swissMatches = parsed.swissMatches;
+          if (parsed.playoffs) state.playoffs = parsed.playoffs;
+          if (parsed.pinHash) state.pinHash = parsed.pinHash;
+        } catch (e) {
+          console.error('Erreur lors du décodage du lien partagé:', e);
+        }
+      } else {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (parsed.teams) state.teams = hydrateTeamRosters(parsed.teams);
+            if (parsed.swissMatches) state.swissMatches = parsed.swissMatches;
+            if (parsed.playoffs) state.playoffs = parsed.playoffs;
+            if (parsed.pinHash) state.pinHash = parsed.pinHash;
+          } else {
+            state.teams = hydrateTeamRosters(state.teams);
+          }
+        } catch (e) {
+          console.error('Erreur lecture localStorage:', e);
+          state.teams = hydrateTeamRosters(state.teams);
+        }
+      }
+
+      renderAll();
+    }
+
     function submitOrgaPin(e) {
       e.preventDefault();
       const input = document.getElementById('orga-pin-input');
@@ -749,29 +783,6 @@
       };
       reader.readAsText(file);
       event.target.value = '';
-    }
-        } catch (e) {
-          console.error('Erreur lors du décodage du lien partagé:', e);
-        }
-      } else {
-        try {
-          const saved = localStorage.getItem(STORAGE_KEY);
-          if (saved) {
-            const parsed = JSON.parse(saved);
-            if (parsed.teams) state.teams = hydrateTeamRosters(parsed.teams);
-            if (parsed.swissMatches) state.swissMatches = parsed.swissMatches;
-            if (parsed.playoffs) state.playoffs = parsed.playoffs;
-            if (parsed.pinHash) state.pinHash = parsed.pinHash;
-          } else {
-            state.teams = hydrateTeamRosters(state.teams);
-          }
-        } catch (e) {
-          console.error('Erreur lecture localStorage:', e);
-          state.teams = hydrateTeamRosters(state.teams);
-        }
-      }
-
-      renderAll();
     }
 
     function saveState() {
@@ -1168,55 +1179,6 @@
       const modal = document.getElementById('pin-modal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
-    }
-
-    async function submitOrgaPin(e) {
-      e.preventDefault();
-      const input = document.getElementById('orga-pin-input');
-      const err = document.getElementById('pin-error-msg');
-      const enteredHash = await hashPin(input.value);
-      const validHash = state.pinHash || ACTIVE_PIN_HASH;
-
-      if (enteredHash === validHash) {
-        state.readOnly = false;
-        closePinModal();
-        renderAll();
-        showToast('🔓 Mode Organisateur déverrouillé !', 'success');
-      } else {
-        err.classList.remove('hidden');
-        input.value = '';
-        input.focus();
-      }
-    }
-
-    function openChangePinModal() {
-      if (state.readOnly) return;
-      const modal = document.getElementById('confirm-modal');
-      document.getElementById('confirm-title').textContent = 'Modifier le code PIN Orga';
-      document.getElementById('confirm-message').innerHTML = `
-        <span class="block mb-3 text-slate-300">Définissez un nouveau code PIN secret (vérifié par empreinte SHA-256).</span>
-        <input id="new-pin-field" type="password" maxlength="16" placeholder="Nouveau code PIN..." class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-xl px-3.5 py-2 text-sm font-mono text-white focus:outline-none" />
-      `;
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-
-      document.getElementById('confirm-cancel').onclick = () => {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-      };
-
-      document.getElementById('confirm-ok').onclick = async () => {
-        const val = document.getElementById('new-pin-field').value.trim();
-        if (val.length >= 4) {
-          state.pinHash = await hashPin(val);
-          saveState();
-          modal.classList.add('hidden');
-          modal.classList.remove('flex');
-          showToast('Code PIN mis à jour. Re-téléchargez le fichier HTML pour l\'appliquer sur GitHub.', 'success');
-        } else {
-          showToast('Le code PIN doit contenir au moins 4 caractères.', 'warning');
-        }
-      };
     }
 
     function switchTab(tab) {
