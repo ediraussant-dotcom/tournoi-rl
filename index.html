@@ -1,615 +1,13 @@
 <!DOCTYPE html>
-<html lang="fr" class="dark"><head><script>window.__EMBEDDED_TOURNAMENT_STATE__ = {"teams":[{"id":"t1","num":1,"defaultName":"Équipe 1","name":"Équipe 1","formation":"Trio formé","revealed":false,"players":[{"epic":"Khadija Le jnoun","discord":"razerod_"},{"epic":"warior_hugzz","discord":"ggelbozo."},{"epic":"la_piochee","discord":"la_piochee"}]},{"id":"t2","num":2,"defaultName":"Équipe 2","name":"Équipe 2","formation":"Trio formé","revealed":false,"players":[{"epic":"Wertsou","discord":"wertsou"},{"epic":"RafatugaL_","discord":"RafatugaL"},{"epic":"Girafe Sauvage","discord":"Shinnfr"}]},{"id":"t3","num":3,"defaultName":"Équipe 3","name":"Équipe 3","formation":"Trio formé","revealed":false,"players":[{"epic":"Maxou dut","discord":"mdgames0"},{"epic":"ɢʊʍɨ0","discord":"gumi0ff"},{"epic":"lion-magenta350","discord":"vinegasoil."}]},{"id":"t4","num":4,"defaultName":"Équipe 4","name":"Équipe 4","formation":"Duo + Solo","revealed":false,"players":[{"epic":"9617c0b709b840ca9fb308b74f9680cd","discord":"313374268278964226"},{"epic":"551efc619b7f47858144e8317923d6aa","discord":"kudow"},{"epic":"M8_Meliodas","discord":"Meliodas8036"}]},{"id":"t5","num":5,"defaultName":"Équipe 5","name":"Équipe 5","formation":"Duo + Solo","revealed":false,"players":[{"epic":"LupciO_6","discord":"lupcio0"},{"epic":"BouffeMaFnec","discord":"skmot"},{"epic":"Funny Luc","discord":"funny_luc"}]},{"id":"t6","num":6,"defaultName":"Équipe 6","name":"Équipe 6","formation":"Trio formé","revealed":false,"players":[{"epic":"Sézan","discord":"Sezan"},{"epic":"Strvtego","discord":"Strvtego"},{"epic":"Fristulien","discord":"Edirzb"}]}],"swissMatches":[{"id":"r1m1","round":1,"matchNum":1,"teamA":"t1","teamB":"t4","scoreA":null,"scoreB":null},{"id":"r1m2","round":1,"matchNum":2,"teamA":"t2","teamB":"t5","scoreA":null,"scoreB":null},{"id":"r1m3","round":1,"matchNum":3,"teamA":"t3","teamB":"t6","scoreA":null,"scoreB":null},{"id":"r2m1","round":2,"matchNum":1,"teamA":"","teamB":"","scoreA":null,"scoreB":null},{"id":"r2m2","round":2,"matchNum":2,"teamA":"","teamB":"","scoreA":null,"scoreB":null},{"id":"r2m3","round":2,"matchNum":3,"teamA":"","teamB":"","scoreA":null,"scoreB":null},{"id":"r3m1","round":3,"matchNum":1,"teamA":"","teamB":"","scoreA":null,"scoreB":null},{"id":"r3m2","round":3,"matchNum":2,"teamA":"","teamB":"","scoreA":null,"scoreB":null},{"id":"r3m3","round":3,"matchNum":3,"teamA":"","teamB":"","scoreA":null,"scoreB":null}],"playoffs":{"sf1":{"scoreA":null,"scoreB":null},"sf2":{"scoreA":null,"scoreB":null},"final":{"scoreA":null,"scoreB":null}}};</script><base href="https://199187746-atari-embeds.googleusercontent.com/embeds/928209f300890cc864ba5f6dbbfbf517/inner-frame-minified.html?jsh=m%3B%2F_%2Fscs%2Fabc-static%2F_%2Fjs%2Fk%3Dgapi.lb.fr.NwStCmsbVJ4.O%2Fd%3D1%2Frs%3DAHpOoo_6HDxoiWLkgSC_FQfcFOPTefeGBg%2Fm%3D__features__" target="_blank">
-      <script>
-        (function() {
-          if (window.__atariInitRender) {
-            window.__atariInitRender(false);
-            return;
-          }
-          var isLiquid = false;
-          var guardsInstalled = false;
-          var LOCAL_DOWNLOAD_URL_RE = /^(?:blob|data):/i;
-          var PROTOCOL_RELATIVE_RE = /^[\/\\]{2}/;
-          var FORBIDDEN_TAG_RE = /^(?:iframe|frame|object|embed)$/i;
-          var XLINK_NS = 'http://www.w3.org/1999/xlink';
-          var origPreventDefault = Event.prototype.preventDefault;
-          var origStopPropagation = Event.prototype.stopPropagation;
-          var origStopImmediatePropagation =
-              Event.prototype.stopImmediatePropagation;
-          var origAddEventListener = EventTarget.prototype.addEventListener;
-          var origRemoveEventListener =
-              EventTarget.prototype.removeEventListener;
-          var origWindowStop = window.stop ? window.stop.bind(window) : null;
-          var origElementRemove = Element.prototype.remove;
-          var origGetAttribute = Element.prototype.getAttribute;
-          var origGetAttributeNS = Element.prototype.getAttributeNS;
-          var origHasAttribute = Element.prototype.hasAttribute;
-          var origHasAttributeNS = Element.prototype.hasAttributeNS;
-          var origSetAttribute = Element.prototype.setAttribute;
-          var origSetAttributeNS = Element.prototype.setAttributeNS;
-          var origSetAttributeNode = Element.prototype.setAttributeNode;
-          var origSetAttributeNodeNS = Element.prototype.setAttributeNodeNS;
-          var origRemoveAttribute = Element.prototype.removeAttribute;
-          var origRemoveAttributeNS = Element.prototype.removeAttributeNS;
-          var origComposedPath = Event.prototype.composedPath;
-          var origCreateElement = Document.prototype.createElement;
-          var origCreateElementNS = Document.prototype.createElementNS;
-          var validatingEvents =
-              typeof WeakSet !== 'undefined' ? new WeakSet() : null;
-          var activeDeferredListeners = null;
-          var inProgrammaticClick = 0;
-
-          function isLinkElement(el) {
-            var tag = el && el.tagName && el.tagName.toLowerCase();
-            return tag === 'a' || tag === 'area';
-          }
-
-          function hasLinkHref(link) {
-            return origHasAttribute.call(link, 'href') ||
-                origHasAttributeNS.call(link, XLINK_NS, 'href');
-          }
-
-          // Returns the href of an HTML or SVG link, which may only have the
-          // legacy xlink:href attribute.
-          function getLinkHref(link) {
-            return origGetAttribute.call(link, 'href') ||
-                origGetAttributeNS.call(link, XLINK_NS, 'href');
-          }
-
-          function removeLinkHref(link) {
-            origRemoveAttribute.call(link, 'href');
-            origRemoveAttributeNS.call(link, XLINK_NS, 'href');
-          }
-
-          // Returns whether the link downloads a file that the app created,
-          // which doesn't send data to other sites.
-          function isLocalDownloadLink(link, href) {
-            return origHasAttribute.call(link, 'download') &&
-                LOCAL_DOWNLOAD_URL_RE.test(href);
-          }
-
-          function isRefreshValue(val) {
-            return String(val || '').trim().toLowerCase() === 'refresh';
-          }
-
-          function purgeMetaRefresh(root) {
-            if (!root || !root.querySelectorAll) return;
-            var metas = root.querySelectorAll('meta[http-equiv]');
-            for (var i = 0; i < metas.length; i++) {
-              if (isRefreshValue(
-                  origGetAttribute.call(metas[i], 'http-equiv'))) {
-                origElementRemove.call(metas[i]);
-              }
-            }
-            var frames = root.querySelectorAll('iframe, frame, object, embed');
-            for (var j = 0; j < frames.length; j++) {
-              origElementRemove.call(frames[j]);
-            }
-          }
-
-          function getParentOrHost(node) {
-            if (!node) return null;
-            if (node.parentElement) return node.parentElement;
-            var parent = node.parentNode;
-            return parent && parent.host ? parent.host : null;
-          }
-
-          function findLinkFromNode(startNode, requireHref) {
-            var el = startNode;
-            while (el && el !== document) {
-              if (isLinkElement(el) && (!requireHref || hasLinkHref(el))) {
-                return el;
-              }
-              el = getParentOrHost(el);
-            }
-            return null;
-          }
-
-          function findLinkFromEvent(e) {
-            if (origComposedPath) {
-              try {
-                var path = origComposedPath.call(e);
-                for (var i = 0; i < path.length; i++) {
-                  var node = path[i];
-                  if (isLinkElement(node) && hasLinkHref(node)) {
-                    return node;
-                  }
-                }
-              } catch (err) {}
-            }
-            return findLinkFromNode(e.target, true);
-          }
-
-          // Keeps the app from opening popups, navigating its frame, and
-          // adding meta refresh tags. document.open() keeps the window, its
-          // prototypes, and the document, so these are installed once per
-          // frame rather than on every render.
-          function installNavigationGuards() {
-            try {
-              Object.defineProperty(window, 'open', {
-                value: function() {
-                  return null;
-                },
-                writable: false,
-                configurable: false
-              });
-            } catch (err) {
-              window.open = function() {
-                return null;
-              };
-            }
-            if (window.navigation && window.navigation.addEventListener) {
-              origAddEventListener.call(
-                  window.navigation, 'navigate', function(e) {
-                    if (!e.cancelable || e.destination.sameDocument) return;
-                    if (e.downloadRequest !== null &&
-                        LOCAL_DOWNLOAD_URL_RE.test(e.destination.url)) {
-                      return;
-                    }
-                    origPreventDefault.call(e);
-                  }, true);
-            }
-            var iframeWinDesc = typeof HTMLIFrameElement !== 'undefined' &&
-                Object.getOwnPropertyDescriptor(
-                    HTMLIFrameElement.prototype, 'contentWindow');
-            if (iframeWinDesc && iframeWinDesc.get) {
-              Object.defineProperty(
-                  HTMLIFrameElement.prototype, 'contentWindow', {
-                    get: function() {
-                      return null;
-                    },
-                    configurable: false,
-                    enumerable: true
-                  });
-            }
-            var iframeDocDesc = typeof HTMLIFrameElement !== 'undefined' &&
-                Object.getOwnPropertyDescriptor(
-                    HTMLIFrameElement.prototype, 'contentDocument');
-            if (iframeDocDesc && iframeDocDesc.get) {
-              Object.defineProperty(
-                  HTMLIFrameElement.prototype, 'contentDocument', {
-                    get: function() {
-                      return null;
-                    },
-                    configurable: false,
-                    enumerable: true
-                  });
-            }
-            Document.prototype.createElement = function(tagName, options) {
-              if (FORBIDDEN_TAG_RE.test(String(tagName || ''))) {
-                return origCreateElement.call(this, 'div', options);
-              }
-              return origCreateElement.apply(this, arguments);
-            };
-            if (origCreateElementNS) {
-              Document.prototype.createElementNS = function(ns, qName, opts) {
-                var local = String(qName || '').split(':').pop();
-                if (FORBIDDEN_TAG_RE.test(local)) {
-                  return origCreateElement.call(this, 'div');
-                }
-                return origCreateElementNS.apply(this, arguments);
-              };
-            }
-            var origClick = HTMLElement.prototype.click;
-            HTMLElement.prototype.click = function() {
-              var link = findLinkFromNode(this, true);
-              if (link) {
-                var clickHref = (getLinkHref(link) || '').trim();
-                if (!clickHref.startsWith('#') &&
-                    !isLocalDownloadLink(link, clickHref)) {
-                  return;
-                }
-              }
-              inProgrammaticClick++;
-              try {
-                return origClick.apply(this, arguments);
-              } finally {
-                inProgrammaticClick--;
-              }
-            };
-            function isMetaRefreshAttr(el, name, value) {
-              return el && el.tagName &&
-                  el.tagName.toLowerCase() === 'meta' &&
-                  String(name || '').trim().toLowerCase() === 'http-equiv' &&
-                  isRefreshValue(value);
-            }
-            function validateIfActiveLink(el) {
-              if (!activeDeferredListeners || !isLinkElement(el) ||
-                  !hasLinkHref(el)) {
-                return;
-              }
-              var curHref = (getLinkHref(el) || '').trim();
-              if (!curHref.startsWith('#')) {
-                handleLiquidExternalLink(
-                    activeDeferredListeners.event, el, curHref,
-                    activeDeferredListeners.programmatic);
-              }
-            }
-            Element.prototype.setAttribute = function(name, value) {
-              if (isMetaRefreshAttr(this, name, value)) {
-                origElementRemove.call(this);
-                return;
-              }
-              var res = origSetAttribute.apply(this, arguments);
-              if (String(name || '').toLowerCase() === 'href') {
-                validateIfActiveLink(this);
-              }
-              return res;
-            };
-            if (origSetAttributeNS) {
-              Element.prototype.setAttributeNS = function(ns, name, value) {
-                var local = String(name || '');
-                if (local.includes(':')) local = local.split(':').pop();
-                if (isMetaRefreshAttr(this, local, value)) {
-                  origElementRemove.call(this);
-                  return;
-                }
-                var res = origSetAttributeNS.apply(this, arguments);
-                if (local.toLowerCase() === 'href') {
-                  validateIfActiveLink(this);
-                }
-                return res;
-              };
-            }
-            if (origSetAttributeNode) {
-              Element.prototype.setAttributeNode = function(attr) {
-                if (attr && isMetaRefreshAttr(this, attr.name, attr.value)) {
-                  origElementRemove.call(this);
-                  return null;
-                }
-                var res = origSetAttributeNode.apply(this, arguments);
-                if (attr && String(attr.name || '').toLowerCase() === 'href') {
-                  validateIfActiveLink(this);
-                }
-                return res;
-              };
-            }
-            if (origSetAttributeNodeNS) {
-              Element.prototype.setAttributeNodeNS = function(attr) {
-                var name = attr && (attr.localName || attr.name);
-                if (attr && isMetaRefreshAttr(this, name, attr.value)) {
-                  origElementRemove.call(this);
-                  return null;
-                }
-                var res = origSetAttributeNodeNS.apply(this, arguments);
-                if (String(name || '').toLowerCase() === 'href') {
-                  validateIfActiveLink(this);
-                }
-                return res;
-              };
-            }
-            function wrapHrefSetter(ctor) {
-              if (!ctor || !ctor.prototype) return;
-              var hrefDesc = Object.getOwnPropertyDescriptor(
-                  ctor.prototype, 'href');
-              if (hrefDesc && hrefDesc.set) {
-                Object.defineProperty(ctor.prototype, 'href', {
-                  get: hrefDesc.get,
-                  set: function(value) {
-                    hrefDesc.set.call(this, value);
-                    validateIfActiveLink(this);
-                  },
-                  configurable: true,
-                  enumerable: true
-                });
-              }
-            }
-            if (typeof HTMLAnchorElement !== 'undefined') {
-              wrapHrefSetter(HTMLAnchorElement);
-            }
-            if (typeof HTMLAreaElement !== 'undefined') {
-              wrapHrefSetter(HTMLAreaElement);
-            }
-            if (typeof HTMLMetaElement !== 'undefined') {
-              var desc = Object.getOwnPropertyDescriptor(
-                  HTMLMetaElement.prototype, 'httpEquiv');
-              if (desc && desc.set) {
-                Object.defineProperty(HTMLMetaElement.prototype, 'httpEquiv', {
-                  get: desc.get,
-                  set: function(value) {
-                    if (isRefreshValue(value)) {
-                      origElementRemove.call(this);
-                      return;
-                    }
-                    desc.set.call(this, value);
-                  },
-                  configurable: true,
-                  enumerable: true
-                });
-              }
-            }
-            Event.prototype.stopPropagation = function() {
-              if (validatingEvents && validatingEvents.has(this)) {
-                return;
-              }
-              return origStopPropagation.apply(this, arguments);
-            };
-            Event.prototype.stopImmediatePropagation = function() {
-              if (validatingEvents && validatingEvents.has(this)) {
-                return;
-              }
-              return origStopImmediatePropagation.apply(this, arguments);
-            };
-            var cancelBubbleDesc = Object.getOwnPropertyDescriptor(
-                Event.prototype, 'cancelBubble');
-            if (cancelBubbleDesc && cancelBubbleDesc.set) {
-              Object.defineProperty(Event.prototype, 'cancelBubble', {
-                get: cancelBubbleDesc.get,
-                set: function(val) {
-                  if (val && validatingEvents && validatingEvents.has(this)) {
-                    return;
-                  }
-                  cancelBubbleDesc.set.call(this, val);
-                },
-                configurable: true,
-                enumerable: true
-              });
-            }
-            function wrapAddEventListener(origFn) {
-              return function(type, listener, options) {
-                var res = origFn.apply(this, arguments);
-                if (activeDeferredListeners &&
-                    type === activeDeferredListeners.type) {
-                  origRemoveEventListener.call(
-                      window, activeDeferredListeners.type,
-                      activeDeferredListeners.fn, false);
-                  origAddEventListener.call(
-                      window, activeDeferredListeners.type,
-                      activeDeferredListeners.fn, false);
-                }
-                return res;
-              };
-            }
-            var origWinAdd = window.addEventListener || origAddEventListener;
-            EventTarget.prototype.addEventListener =
-                wrapAddEventListener(origAddEventListener);
-            if (typeof Window !== 'undefined' && Window.prototype) {
-              try {
-                Window.prototype.addEventListener =
-                    wrapAddEventListener(origWinAdd);
-              } catch (err) {}
-            }
-            try {
-              window.addEventListener = wrapAddEventListener(origWinAdd);
-            } catch (err) {}
-            function observeMutations(target) {
-              if (!target || typeof MutationObserver === 'undefined') return;
-              new MutationObserver(function(mutations) {
-                if (activeDeferredListeners) {
-                  for (var i = 0; i < mutations.length; i++) {
-                    var m = mutations[i];
-                    if (m.type === 'attributes' &&
-                        isLinkElement(m.target) &&
-                        hasLinkHref(m.target)) {
-                      var mHref = (getLinkHref(m.target) || '').trim();
-                      if (!mHref.startsWith('#')) {
-                        handleLiquidExternalLink(
-                            activeDeferredListeners.event, m.target, mHref,
-                            activeDeferredListeners.programmatic);
-                      }
-                    }
-                  }
-                }
-                purgeMetaRefresh(target);
-              }).observe(target, {
-                childList: true,
-                subtree: true,
-                attributes: true,
-                attributeFilter: ['http-equiv', 'href']
-              });
-            }
-            observeMutations(document);
-            if (Element.prototype.attachShadow) {
-              var origAttachShadow = Element.prototype.attachShadow;
-              Element.prototype.attachShadow = function() {
-                var sr = origAttachShadow.apply(this, arguments);
-                observeMutations(sr);
-                return sr;
-              };
-            }
-          }
-
-          // Returns the URL of an absolute or protocol-relative href, or null.
-          function parseAbsoluteUrl(href) {
-            var candidate =
-                PROTOCOL_RELATIVE_RE.test(href) ? 'https:' + href : href;
-            try {
-              return new URL(candidate);
-            } catch (err) {
-              return null;
-            }
-          }
-
-          // Opens the link in a new tab through the Google redirector, which
-          // warns users before they leave for another site.
-          function routeThroughRedirector(link, url) {
-            var redirectUrl = url.href;
-            if (url.origin !== 'https://www.google.com' ||
-                url.pathname !== '/url' ||
-                !url.searchParams.has('q')) {
-              redirectUrl = 'https://www.google.com/url?q=' +
-                  encodeURIComponent(url.href);
-            }
-            origSetAttribute.call(link, 'href', redirectUrl);
-            origRemoveAttributeNS.call(link, XLINK_NS, 'href');
-            origSetAttribute.call(link, 'target', '_blank');
-            origSetAttribute.call(link, 'rel', 'noopener noreferrer');
-          }
-
-          // Lets Liquid App links open web pages only through the redirector,
-          // and blocks links with other protocols, such as javascript:.
-          // Context menu events rewrite or remove the link attribute so that
-          // "Open link in new tab" also goes through the redirector or is
-          // disabled.
-          function handleLiquidExternalLink(e, link, href, programmatic) {
-            if (isLocalDownloadLink(link, href)) return;
-            if (programmatic || inProgrammaticClick > 0) {
-              removeLinkHref(link);
-              origPreventDefault.call(e);
-              origStopPropagation.call(e);
-              return;
-            }
-            var url = parseAbsoluteUrl(href);
-            var protocol = url ? url.protocol : '';
-            if (protocol === 'http:' || protocol === 'https:') {
-              routeThroughRedirector(link, url);
-            } else if (protocol !== 'mailto:' && protocol !== 'tel:') {
-              if (e.type === 'contextmenu') {
-                removeLinkHref(link);
-              } else {
-                origPreventDefault.call(e);
-                origStopPropagation.call(e);
-              }
-            }
-          }
-
-          function validateLiquidLinkAfterBubble(e, anchor, programmatic) {
-            if (validatingEvents) {
-              validatingEvents.add(e);
-            }
-            var state = {
-              type: e.type,
-              fn: onBubble,
-              event: e,
-              programmatic: programmatic
-            };
-            activeDeferredListeners = state;
-            function checkTarget(ev) {
-              var targetLink = anchor || findLinkFromEvent(ev);
-              if (!targetLink || !hasLinkHref(targetLink)) return;
-              var latestHref = (getLinkHref(targetLink) || '').trim();
-              if (!latestHref.startsWith('#')) {
-                handleLiquidExternalLink(
-                    ev, targetLink, latestHref, programmatic);
-              }
-            }
-            Promise.resolve().then(function() {
-              checkTarget(e);
-              if (activeDeferredListeners === state) {
-                activeDeferredListeners = null;
-              }
-            });
-            function onBubble(ev) {
-              origRemoveEventListener.call(window, ev.type, onBubble, false);
-              checkTarget(ev);
-            }
-            origAddEventListener.call(window, e.type, onBubble, false);
-          }
-
-          function handleLinkClick(e) {
-            var programmatic = inProgrammaticClick > 0;
-            // Find the nearest ancestor link (handles nested icons, spans,
-            // svgs, and shadow DOM).
-            var anchor = findLinkFromEvent(e);
-            if (!anchor) {
-              if (isLiquid) {
-                validateLiquidLinkAfterBubble(e, null, programmatic);
-              }
-              return;
-            }
-
-            if (isLiquid) {
-              validateLiquidLinkAfterBubble(e, anchor, programmatic);
-            }
-            var href = (getLinkHref(anchor) || '').trim();
-            if (!href.startsWith('#')) {
-              if (isLiquid) {
-                handleLiquidExternalLink(e, anchor, href, programmatic);
-              }
-              return;
-            }
-            if (e.type === 'contextmenu') return;
-
-            // Prevent default <base target="_blank"> navigation to a new blank tab.
-            origPreventDefault.call(e);
-            if (!isLiquid) {
-              origStopPropagation.call(e);
-            }
-
-            // Handle empty anchor or top anchor.
-            if (href === '#' || href === '#top') {
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-              return;
-            }
-
-            // Resolve target element by id, falling back to legacy name attribute.
-            var targetId = href.slice(1);
-            try {
-              targetId = decodeURIComponent(targetId);
-            } catch (err) {}
-
-            var targetEl = document.getElementById(targetId);
-            if (!targetEl) {
-              try {
-                var escaped = window.CSS && CSS.escape ? CSS.escape(targetId) : targetId.replace(/["\\]/g, '\\$&');
-                targetEl = document.querySelector('[name="' + escaped + '"]');
-              } catch (err) {}
-            }
-
-            // Smoothly scroll to the target within the embed and update URL hash history.
-            if (targetEl) {
-              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-              if (window.history && window.history.pushState) {
-                window.history.pushState(null, '', href);
-              }
-            }
-          }
-
-          function initRender(nextIsLiquid) {
-            isLiquid = isLiquid || !!nextIsLiquid;
-            if (isLiquid) {
-              if (!guardsInstalled) {
-                guardsInstalled = true;
-                installNavigationGuards();
-              } else {
-                try {
-                  window.addEventListener =
-                      EventTarget.prototype.addEventListener;
-                } catch (err) {}
-              }
-              // document.open() removes the window's listeners, so this is
-              // added on every render.
-              origAddEventListener.call(window, 'beforeunload', function(e) {
-                origPreventDefault.call(e);
-                if (origWindowStop) {
-                  origWindowStop();
-                }
-              }, true);
-              purgeMetaRefresh(document);
-            }
-            // Listen during capturing phase to preempt <base target="_blank">.
-            origAddEventListener.call(
-                document, 'click', handleLinkClick, true);
-            if (isLiquid) {
-              origAddEventListener.call(
-                  document, 'auxclick', handleLinkClick, true);
-              origAddEventListener.call(
-                  document, 'contextmenu', handleLinkClick, true);
-            }
-          }
-
-          try {
-            Object.defineProperty(window, '__atariInitRender', {
-              value: initRender,
-              writable: false,
-              configurable: false
-            });
-          } catch (err) {
-            window.__atariInitRender = initRender;
-          }
-          initRender(false);
-        })();
-      </script>
-    
-
-
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tournoi Rocket League 3vs3 — 3e Édition</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Rajdhani:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -730,11 +128,51 @@
       animation: revealFlash 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
   </style>
-<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Inter, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0px}.bottom-5{bottom:1.25rem}.left-3\.5{left:0.875rem}.right-3{right:0.75rem}.right-5{right:1.25rem}.top-1\/2{top:50%}.z-50{z-index:50}.z-10{z-index:10}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-4{margin-top:1rem}.mb-2\.5{margin-bottom:0.625rem}.mt-1\.5{margin-top:0.375rem}.mt-2\.5{margin-top:0.625rem}.mt-3{margin-top:0.75rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-14{height:3.5rem}.h-2\.5{height:0.625rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-full{height:100%}.h-3{height:0.75rem}.h-6{height:1.5rem}.h-2{height:0.5rem}.w-10{width:2.5rem}.w-14{width:3.5rem}.w-2\.5{width:0.625rem}.w-3\.5{width:0.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-full{width:100%}.w-20{width:5rem}.w-28{width:7rem}.w-3{width:0.75rem}.w-6{width:1.5rem}.w-2{width:0.5rem}.min-w-0{min-width:0px}.max-w-2xl{max-width:42rem}.max-w-\[1440px\]{max-width:1440px}.max-w-md{max-width:28rem}.max-w-\[160px\]{max-width:160px}.max-w-\[190px\]{max-width:190px}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-y-2{--tw-translate-y:0.5rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite}.select-none{-webkit-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.space-y-3\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.875rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.875rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px * var(--tw-divide-y-reverse))}.divide-slate-800\/60 > :not([hidden]) ~ :not([hidden]){border-color:rgb(30 41 59 / 0.6)}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-\[14px\]{border-radius:14px}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-sm{border-radius:0.125rem}.rounded-xl{border-radius:0.75rem}.rounded{border-radius:0.25rem}.rounded-md{border-radius:0.375rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-amber-500\/30{border-color:rgb(245 158 11 / 0.3)}.border-cyan-400{--tw-border-opacity:1;border-color:rgb(34 211 238 / var(--tw-border-opacity, 1))}.border-cyan-500\/30{border-color:rgb(6 182 212 / 0.3)}.border-cyan-500\/40{border-color:rgb(6 182 212 / 0.4)}.border-indigo-400\/40{border-color:rgb(129 140 248 / 0.4)}.border-indigo-500\/40{border-color:rgb(99 102 241 / 0.4)}.border-orange-500\/30{border-color:rgb(249 115 22 / 0.3)}.border-orange-500\/40{border-color:rgb(249 115 22 / 0.4)}.border-slate-600{--tw-border-opacity:1;border-color:rgb(71 85 105 / var(--tw-border-opacity, 1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.border-slate-700\/80{border-color:rgb(51 65 85 / 0.8)}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.border-slate-800\/80{border-color:rgb(30 41 59 / 0.8)}.border-slate-800\/90{border-color:rgb(30 41 59 / 0.9)}.border-transparent{border-color:transparent}.border-blue-500\/30{border-color:rgb(59 130 246 / 0.3)}.border-emerald-500\/40{border-color:rgb(16 185 129 / 0.4)}.border-indigo-400\/30{border-color:rgb(129 140 248 / 0.3)}.border-indigo-500\/30{border-color:rgb(99 102 241 / 0.3)}.border-indigo-500\/35{border-color:rgb(99 102 241 / 0.35)}.border-orange-500\/50{border-color:rgb(249 115 22 / 0.5)}.border-emerald-500\/50{border-color:rgb(16 185 129 / 0.5)}.bg-amber-500\/10{background-color:rgb(245 158 11 / 0.1)}.bg-black\/75{background-color:rgb(0 0 0 / 0.75)}.bg-cyan-400{--tw-bg-opacity:1;background-color:rgb(34 211 238 / var(--tw-bg-opacity, 1))}.bg-cyan-500\/15{background-color:rgb(6 182 212 / 0.15)}.bg-cyan-500\/20{background-color:rgb(6 182 212 / 0.2)}.bg-cyan-500\/30{background-color:rgb(6 182 212 / 0.3)}.bg-indigo-500\/20{background-color:rgb(99 102 241 / 0.2)}.bg-orange-500\/15{background-color:rgb(249 115 22 / 0.15)}.bg-orange-500\/20{background-color:rgb(249 115 22 / 0.2)}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-800\/90{background-color:rgb(30 41 59 / 0.9)}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-slate-900\/80{background-color:rgb(15 23 42 / 0.8)}.bg-slate-900\/85{background-color:rgb(15 23 42 / 0.85)}.bg-slate-950{--tw-bg-opacity:1;background-color:rgb(2 6 23 / var(--tw-bg-opacity, 1))}.bg-slate-950\/60{background-color:rgb(2 6 23 / 0.6)}.bg-slate-950\/70{background-color:rgb(2 6 23 / 0.7)}.bg-slate-950\/90{background-color:rgb(2 6 23 / 0.9)}.bg-cyan-500\/\[0\.06\]{background-color:rgb(6 182 212 / 0.06)}.bg-emerald-500\/15{background-color:rgb(16 185 129 / 0.15)}.bg-indigo-500\/15{background-color:rgb(99 102 241 / 0.15)}.bg-slate-800\/60{background-color:rgb(30 41 59 / 0.6)}.bg-slate-900\/90{background-color:rgb(15 23 42 / 0.9)}.bg-slate-950\/80{background-color:rgb(2 6 23 / 0.8)}.bg-current{background-color:currentColor}.bg-emerald-950\/95{background-color:rgb(2 44 34 / 0.95)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-cyan-400{--tw-gradient-from:#22d3ee var(--tw-gradient-from-position);--tw-gradient-to:rgb(34 211 238 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-cyan-500{--tw-gradient-from:#06b6d4 var(--tw-gradient-from-position);--tw-gradient-to:rgb(6 182 212 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-cyan-500\/20{--tw-gradient-from:rgb(6 182 212 / 0.2) var(--tw-gradient-from-position);--tw-gradient-to:rgb(6 182 212 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-indigo-950\/80{--tw-gradient-from:rgb(30 27 75 / 0.8) var(--tw-gradient-from-position);--tw-gradient-to:rgb(30 27 75 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-orange-500{--tw-gradient-from:#f97316 var(--tw-gradient-from-position);--tw-gradient-to:rgb(249 115 22 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-indigo-500\/\[0\.06\]{--tw-gradient-from:rgb(99 102 241 / 0.06) var(--tw-gradient-from-position);--tw-gradient-to:rgb(99 102 241 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-orange-500\/20{--tw-gradient-from:rgb(249 115 22 / 0.2) var(--tw-gradient-from-position);--tw-gradient-to:rgb(249 115 22 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-blue-600{--tw-gradient-to:rgb(37 99 235 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #2563eb var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-slate-900{--tw-gradient-to:rgb(15 23 42 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #0f172a var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-transparent{--tw-gradient-to:rgb(0 0 0 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), transparent var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-amber-500{--tw-gradient-to:#f59e0b var(--tw-gradient-to-position)}.to-amber-600{--tw-gradient-to:#d97706 var(--tw-gradient-to-position)}.to-blue-600{--tw-gradient-to:#2563eb var(--tw-gradient-to-position)}.to-blue-600\/20{--tw-gradient-to:rgb(37 99 235 / 0.2) var(--tw-gradient-to-position)}.to-orange-400{--tw-gradient-to:#fb923c var(--tw-gradient-to-position)}.to-orange-500{--tw-gradient-to:#f97316 var(--tw-gradient-to-position)}.to-purple-950\/80{--tw-gradient-to:rgb(59 7 100 / 0.8) var(--tw-gradient-to-position)}.to-amber-500\/20{--tw-gradient-to:rgb(245 158 11 / 0.2) var(--tw-gradient-to-position)}.to-purple-500\/\[0\.06\]{--tw-gradient-to:rgb(168 85 247 / 0.06) var(--tw-gradient-to-position)}.bg-clip-text{-webkit-background-clip:text;background-clip:text}.p-1\.5{padding:0.375rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-\[2px\]{padding:2px}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.pb-2\.5{padding-bottom:0.625rem}.pb-4{padding-bottom:1rem}.pb-5{padding-bottom:1.25rem}.pl-10{padding-left:2.5rem}.pr-9{padding-right:2.25rem}.pt-3{padding-top:0.75rem}.pt-4{padding-top:1rem}.pt-2{padding-top:0.5rem}.pt-2\.5{padding-top:0.625rem}.text-left{text-align:left}.text-center{text-align:center}.font-display{font-family:Rajdhani, sans-serif}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[11px\]{font-size:11px}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-\[10px\]{font-size:10px}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-cyan-300{--tw-text-opacity:1;color:rgb(103 232 249 / var(--tw-text-opacity, 1))}.text-cyan-400{--tw-text-opacity:1;color:rgb(34 211 238 / var(--tw-text-opacity, 1))}.text-indigo-200{--tw-text-opacity:1;color:rgb(199 210 254 / var(--tw-text-opacity, 1))}.text-indigo-300{--tw-text-opacity:1;color:rgb(165 180 252 / var(--tw-text-opacity, 1))}.text-orange-300{--tw-text-opacity:1;color:rgb(253 186 116 / var(--tw-text-opacity, 1))}.text-orange-400{--tw-text-opacity:1;color:rgb(251 146 60 / var(--tw-text-opacity, 1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-950{--tw-text-opacity:1;color:rgb(2 6 23 / var(--tw-text-opacity, 1))}.text-transparent{color:transparent}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-blue-400{--tw-text-opacity:1;color:rgb(96 165 250 / var(--tw-text-opacity, 1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-indigo-300\/80{color:rgb(165 180 252 / 0.8)}.text-indigo-400{--tw-text-opacity:1;color:rgb(129 140 248 / var(--tw-text-opacity, 1))}.text-rose-400{--tw-text-opacity:1;color:rgb(251 113 133 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-emerald-200{--tw-text-opacity:1;color:rgb(167 243 208 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.placeholder-slate-500::placeholder{--tw-placeholder-opacity:1;color:rgb(100 116 139 / var(--tw-placeholder-opacity, 1))}.opacity-80{opacity:0.8}.opacity-0{opacity:0}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-cyan-500\/20{--tw-shadow-color:rgb(6 182 212 / 0.2);--tw-shadow:var(--tw-shadow-colored)}.shadow-orange-500\/20{--tw-shadow-color:rgb(249 115 22 / 0.2);--tw-shadow:var(--tw-shadow-colored)}.shadow-orange-500\/5{--tw-shadow-color:rgb(249 115 22 / 0.05);--tw-shadow:var(--tw-shadow-colored)}.blur-\[2px\]{--tw-blur:blur(2px);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-500{transition-duration:500ms}.duration-300{transition-duration:300ms}.selection\:bg-cyan-500\/30 *::selection{background-color:rgb(6 182 212 / 0.3)}.selection\:text-cyan-200 *::selection{--tw-text-opacity:1;color:rgb(165 243 252 / var(--tw-text-opacity, 1))}.selection\:bg-cyan-500\/30::selection{background-color:rgb(6 182 212 / 0.3)}.selection\:text-cyan-200::selection{--tw-text-opacity:1;color:rgb(165 243 252 / var(--tw-text-opacity, 1))}.hover\:border-rose-500\/40:hover{border-color:rgb(244 63 94 / 0.4)}.hover\:bg-cyan-500\/25:hover{background-color:rgb(6 182 212 / 0.25)}.hover\:bg-orange-500\/30:hover{background-color:rgb(249 115 22 / 0.3)}.hover\:bg-rose-950\/70:hover{background-color:rgb(76 5 25 / 0.7)}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-800:hover{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.hover\:bg-cyan-500\/\[0\.12\]:hover{background-color:rgb(6 182 212 / 0.12)}.hover\:bg-emerald-500\/25:hover{background-color:rgb(16 185 129 / 0.25)}.hover\:bg-slate-800\/40:hover{background-color:rgb(30 41 59 / 0.4)}.hover\:from-cyan-400:hover{--tw-gradient-from:#22d3ee var(--tw-gradient-from-position);--tw-gradient-to:rgb(34 211 238 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:from-orange-400:hover{--tw-gradient-from:#fb923c var(--tw-gradient-from-position);--tw-gradient-to:rgb(251 146 60 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:from-orange-500\/30:hover{--tw-gradient-from:rgb(249 115 22 / 0.3) var(--tw-gradient-from-position);--tw-gradient-to:rgb(249 115 22 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:to-amber-400:hover{--tw-gradient-to:#fbbf24 var(--tw-gradient-to-position)}.hover\:to-amber-500:hover{--tw-gradient-to:#f59e0b var(--tw-gradient-to-position)}.hover\:to-blue-500:hover{--tw-gradient-to:#3b82f6 var(--tw-gradient-to-position)}.hover\:to-amber-500\/30:hover{--tw-gradient-to:rgb(245 158 11 / 0.3) var(--tw-gradient-to-position)}.hover\:text-rose-300:hover{--tw-text-opacity:1;color:rgb(253 164 175 / var(--tw-text-opacity, 1))}.hover\:text-slate-200:hover{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.focus\:border-cyan-400:focus{--tw-border-opacity:1;border-color:rgb(34 211 238 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.disabled\:cursor-not-allowed:disabled{cursor:not-allowed}.disabled\:opacity-50:disabled{opacity:0.5}@media (min-width: 640px){.sm\:inline{display:inline}.sm\:w-auto{width:auto}.sm\:max-w-\[200px\]{max-width:200px}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:p-6{padding:1.5rem}.sm\:px-5{padding-left:1.25rem;padding-right:1.25rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}}@media (min-width: 768px){.md\:w-96{width:24rem}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}}@media (min-width: 1024px){.lg\:col-span-6{grid-column:span 6 / span 6}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.lg\:flex-row{flex-direction:row}.lg\:items-center{align-items:center}.lg\:justify-between{justify-content:space-between}.lg\:gap-12{gap:3rem}.lg\:px-8{padding-left:2rem;padding-right:2rem}.lg\:text-4xl{font-size:2.25rem;line-height:2.5rem}}@media (min-width: 1280px){.xl\:col-span-5{grid-column:span 5 / span 5}.xl\:col-span-7{grid-column:span 7 / span 7}.xl\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.xl\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}}</style></head>
+</head>
 <body class="antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
 
   <!-- Toast / Notification Banner -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Orga PIN Authentication Modal -->
+  <div id="pin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-sm w-full p-6 shadow-2xl">
+      <div class="flex items-center gap-3 mb-3">
+        <span class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-400 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+        </span>
+        <div>
+          <h3 class="text-lg font-bold text-white">Accès Organisateur</h3>
+          <p class="text-xs text-slate-400">Entrez le code PIN pour éditer ou révéler les équipes</p>
+        </div>
+      </div>
+
+      <form onsubmit="submitOrgaPin(event)" class="space-y-4 mt-4">
+        <div>
+          <input 
+            id="orga-pin-input" 
+            type="password" 
+            inputmode="numeric"
+            autocomplete="off"
+            placeholder="Code PIN (ex: 2026)" 
+            class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-xl px-4 py-2.5 text-center text-lg font-mono tracking-widest text-white focus:outline-none transition"
+          />
+          <p id="pin-error-msg" class="hidden text-xs text-rose-400 font-semibold mt-2 text-center">
+            Code PIN incorrect. Accès réservé à l'organisateur.
+          </p>
+        </div>
+
+        <div class="flex justify-end gap-2.5 pt-1">
+          <button type="button" onclick="closePinModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs sm:text-sm font-medium transition">
+            Annuler
+          </button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 text-xs sm:text-sm font-extrabold shadow-lg transition">
+            Déverrouiller
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <!-- Confirmation Modal (Custom replacement for confirm/alert) -->
   <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
@@ -753,17 +191,17 @@
   </div>
 
   <!-- Export / Share Modal -->
-  <div id="share-modal" class="fixed inset-0 z-50 items-center justify-center bg-black/75 backdrop-blur-sm p-4 hidden">
+  <div id="share-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
     <div class="bg-slate-900 border border-slate-700/80 rounded-2xl max-w-2xl w-full p-6 shadow-2xl">
       <div class="flex items-center justify-between mb-4">
         <div class="flex items-center gap-2.5">
           <span class="w-8 h-8 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path></svg>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
           </span>
-          <h3 class="text-xl font-bold text-white">Partager &amp; Exporter le Tournoi</h3>
+          <h3 class="text-xl font-bold text-white">Partager & Exporter le Tournoi</h3>
         </div>
         <button onclick="closeShareModal()" class="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-slate-800 transition">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
 
@@ -777,7 +215,7 @@
             L'aperçu actuel est privé : téléchargez ce fichier <strong>.html</strong> qui intègre déjà l'état exact de votre tournoi (scores et équipes masquées/révélées), puis <strong>glissez-le sur Discord</strong> ou hébergez-le gratuitement sur <em>tiiny.host</em> / <em>Netlify Drop</em>.
           </p>
           <button onclick="downloadStandaloneHtml()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-extrabold text-xs transition flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/20">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
             Télécharger le fichier pour les joueurs (.html)
           </button>
         </div>
@@ -788,9 +226,9 @@
             2. Lien direct (uniquement si déjà hébergé sur un site web)
           </label>
           <div class="flex flex-col sm:flex-row gap-2">
-            <input id="share-url-input" type="text" readonly="" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-400 font-mono focus:outline-none">
+            <input id="share-url-input" type="text" readonly class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-400 font-mono focus:outline-none" />
             <button onclick="copyShareUrl()" class="shrink-0 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs transition flex items-center justify-center gap-1.5">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
               Copier
             </button>
           </div>
@@ -806,7 +244,7 @@
               Copier le message Discord
             </button>
           </div>
-          <textarea id="discord-summary-text" rows="7" readonly="" class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-xs text-slate-300 font-mono focus:outline-none leading-relaxed"></textarea>
+          <textarea id="discord-summary-text" rows="7" readonly class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-xs text-slate-300 font-mono focus:outline-none leading-relaxed"></textarea>
         </div>
       </div>
     </div>
@@ -823,9 +261,9 @@
             <div class="w-full h-full bg-slate-950 rounded-[14px] flex items-center justify-center">
               <!-- Rocket League Shield / Octane Inspired Emblem -->
               <svg class="w-8 h-8 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z"></path>
-                <path stroke-linecap="round" stroke-linejoin="round" d="M8 14l4-4 4 4" class="text-orange-400" stroke="currentColor"></path>
-                <circle cx="12" cy="9" r="1.5" fill="currentColor" class="text-cyan-300"></circle>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 14l4-4 4 4" class="text-orange-400" stroke="currentColor"/>
+                <circle cx="12" cy="9" r="1.5" fill="currentColor" class="text-cyan-300"/>
               </svg>
             </div>
           </div>
@@ -847,62 +285,70 @@
         <!-- Action Controls -->
         <div class="flex flex-wrap items-center gap-2.5">
           <!-- Global Reveal / Hide Toggle (Orga only) -->
-          <button id="reveal-toggle-btn" onclick="toggleAllTeamsReveal()" class="orga-only px-3.5 py-2 rounded-xl border border-orange-500/50 bg-gradient-to-r from-orange-500/20 to-amber-500/20 hover:from-orange-500/30 hover:to-amber-500/30 text-orange-300 text-xs sm:text-sm font-bold transition flex items-center gap-2 shadow-sm">
-          <svg class="w-4 h-4 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
-          <span>Révéler les équipes (0/6)</span>
-        </button>
+          <button id="reveal-toggle-btn" onclick="toggleAllTeamsReveal()" class="orga-only px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-bold transition flex items-center gap-2 shadow-sm">
+            <!-- Populated by JS -->
+          </button>
 
           <!-- Mode Toggle -->
-          <button id="mode-toggle-btn" onclick="toggleMode()" class="px-3.5 py-2 rounded-xl border border-emerald-500/40 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-xs sm:text-sm font-semibold transition flex items-center gap-2">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
-          <span>Mode Orga (Édition)</span>
-        </button>
+          <button id="mode-toggle-btn" onclick="toggleMode()" class="px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition flex items-center gap-2 shadow-sm">
+            <!-- Populated by JS -->
+          </button>
+
+          <!-- Change PIN Button (Orga only) -->
+          <button onclick="openChangePinModal()" class="orga-only px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs font-semibold transition flex items-center gap-1.5" title="Modifier le code PIN Orga">
+            <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
+            <span class="hidden md:inline">PIN</span>
+          </button>
 
           <!-- Share / Export Button -->
           <button onclick="openShareModal()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-bold text-xs sm:text-sm transition flex items-center gap-2 shadow-lg shadow-cyan-500/20">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path></svg>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
             Partager / Exporter
           </button>
 
           <!-- Reset Button (Orga only) -->
           <button id="reset-btn" onclick="confirmReset()" class="px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-rose-950/70 border border-slate-700 hover:border-rose-500/40 text-slate-300 hover:text-rose-300 text-xs sm:text-sm font-medium transition flex items-center gap-1.5" title="Réinitialiser les scores">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
             <span class="hidden sm:inline">Réinitialiser</span>
           </button>
         </div>
       </div>
 
       <!-- Mystery / Reveal Status Banner -->
-      <div id="mystery-status-banner" class="mt-4 p-3.5 rounded-xl bg-gradient-to-r from-indigo-950/80 via-slate-900 to-purple-950/80 border border-indigo-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div id="mystery-status-banner" class="hidden mt-4 p-3.5 rounded-xl bg-gradient-to-r from-indigo-950/80 via-slate-900 to-purple-950/80 border border-indigo-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="flex items-center gap-3">
           <span class="w-9 h-9 rounded-xl bg-indigo-500/20 border border-indigo-400/40 text-indigo-300 flex items-center justify-center shrink-0">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
           </span>
           <div>
-            <div class="text-xs sm:text-sm font-bold text-indigo-200" id="mystery-banner-title">Compositions secrètes — Révélation imminente !</div>
-            <div class="text-xs text-slate-400" id="mystery-banner-sub">Toutes les équipes sont actuellement masquées (#1 à #6) pour garder le suspense.</div>
+            <div class="text-xs sm:text-sm font-bold text-indigo-200" id="mystery-banner-title">
+              Compositions masquées — Révélation imminente !
+            </div>
+            <div class="text-xs text-slate-400" id="mystery-banner-sub">
+              Les équipes sont cachées pour garder la surprise avant le début du tournoi.
+            </div>
           </div>
         </div>
         <button onclick="revealAllTeamsWithFx()" class="orga-only shrink-0 px-4 py-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-slate-950 font-extrabold text-xs transition flex items-center justify-center gap-1.5 shadow-lg shadow-orange-500/20">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
           Révéler toutes les équipes
         </button>
       </div>
 
       <!-- Read-Only Status Indicator -->
       <div id="readonly-banner" class="hidden items-center gap-2 px-4 py-2 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-medium mt-4">
-        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
         <span>Mode Joueur actif : modification des scores verrouillée.</span>
       </div>
 
       <!-- Navigation Tabs -->
       <nav class="flex flex-wrap items-center gap-2 pt-4 mt-4 border-t border-slate-800/80" aria-label="Vues du tournoi">
         <button id="tab-btn-bracket" onclick="switchTab('bracket')" class="px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 bg-gradient-to-r from-cyan-500/20 to-blue-600/20 text-white border border-cyan-500/40 shadow-sm">
-          <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"></path></svg>
+          <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"/></svg>
           <span>Arbre &amp; Matchs</span>
         </button>
         <button id="tab-btn-teams" onclick="switchTab('teams')" class="px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 text-slate-400 hover:text-slate-200 border border-transparent">
-          <svg class="w-4 h-4 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+          <svg class="w-4 h-4 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
           <span>Équipes &amp; Joueurs</span>
         </button>
       </nav>
@@ -948,150 +394,8 @@
                 </tr>
               </thead>
               <tbody id="standings-tbody" class="divide-y divide-slate-800/60 text-sm">
-          <tr class="transition bg-cyan-500/[0.06] hover:bg-cyan-500/[0.12]">
-            <td class="py-2.5 px-2 text-center">
-              <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg text-xs font-extrabold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">
-                1
-              </span>
-            </td>
-            <td class="py-2.5 px-2">
-              <div class="flex items-center gap-2">
-                
-                  <span class="w-5 h-5 rounded-md bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 flex items-center justify-center shrink-0" title="Équipe masquée">
-                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
-                  </span>
-                  <span class="font-bold text-indigo-200 italic truncate max-w-[160px] sm:max-w-[200px]">Équipe mystère #1</span>
-                
-              </div>
-            </td>
-            <td class="py-2.5 px-2 text-center font-bold text-emerald-400">0</td>
-            <td class="py-2.5 px-2 text-center font-semibold text-rose-400">0</td>
-            <td class="py-2.5 px-2 text-center text-slate-300">0</td>
-            <td class="py-2.5 px-2 text-center text-slate-400">0</td>
-            <td class="py-2.5 px-2 text-center font-semibold text-slate-400">0</td>
-            <td class="py-2.5 px-2 text-center font-extrabold text-cyan-300">0</td>
-          </tr>
-        
-          <tr class="transition bg-cyan-500/[0.06] hover:bg-cyan-500/[0.12]">
-            <td class="py-2.5 px-2 text-center">
-              <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg text-xs font-extrabold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">
-                2
-              </span>
-            </td>
-            <td class="py-2.5 px-2">
-              <div class="flex items-center gap-2">
-                
-                  <span class="w-5 h-5 rounded-md bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 flex items-center justify-center shrink-0" title="Équipe masquée">
-                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
-                  </span>
-                  <span class="font-bold text-indigo-200 italic truncate max-w-[160px] sm:max-w-[200px]">Équipe mystère #2</span>
-                
-              </div>
-            </td>
-            <td class="py-2.5 px-2 text-center font-bold text-emerald-400">0</td>
-            <td class="py-2.5 px-2 text-center font-semibold text-rose-400">0</td>
-            <td class="py-2.5 px-2 text-center text-slate-300">0</td>
-            <td class="py-2.5 px-2 text-center text-slate-400">0</td>
-            <td class="py-2.5 px-2 text-center font-semibold text-slate-400">0</td>
-            <td class="py-2.5 px-2 text-center font-extrabold text-cyan-300">0</td>
-          </tr>
-        
-          <tr class="transition bg-cyan-500/[0.06] hover:bg-cyan-500/[0.12]">
-            <td class="py-2.5 px-2 text-center">
-              <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg text-xs font-extrabold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">
-                3
-              </span>
-            </td>
-            <td class="py-2.5 px-2">
-              <div class="flex items-center gap-2">
-                
-                  <span class="w-5 h-5 rounded-md bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 flex items-center justify-center shrink-0" title="Équipe masquée">
-                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
-                  </span>
-                  <span class="font-bold text-indigo-200 italic truncate max-w-[160px] sm:max-w-[200px]">Équipe mystère #3</span>
-                
-              </div>
-            </td>
-            <td class="py-2.5 px-2 text-center font-bold text-emerald-400">0</td>
-            <td class="py-2.5 px-2 text-center font-semibold text-rose-400">0</td>
-            <td class="py-2.5 px-2 text-center text-slate-300">0</td>
-            <td class="py-2.5 px-2 text-center text-slate-400">0</td>
-            <td class="py-2.5 px-2 text-center font-semibold text-slate-400">0</td>
-            <td class="py-2.5 px-2 text-center font-extrabold text-cyan-300">0</td>
-          </tr>
-        
-          <tr class="transition bg-cyan-500/[0.06] hover:bg-cyan-500/[0.12]">
-            <td class="py-2.5 px-2 text-center">
-              <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg text-xs font-extrabold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">
-                4
-              </span>
-            </td>
-            <td class="py-2.5 px-2">
-              <div class="flex items-center gap-2">
-                
-                  <span class="w-5 h-5 rounded-md bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 flex items-center justify-center shrink-0" title="Équipe masquée">
-                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
-                  </span>
-                  <span class="font-bold text-indigo-200 italic truncate max-w-[160px] sm:max-w-[200px]">Équipe mystère #4</span>
-                
-              </div>
-            </td>
-            <td class="py-2.5 px-2 text-center font-bold text-emerald-400">0</td>
-            <td class="py-2.5 px-2 text-center font-semibold text-rose-400">0</td>
-            <td class="py-2.5 px-2 text-center text-slate-300">0</td>
-            <td class="py-2.5 px-2 text-center text-slate-400">0</td>
-            <td class="py-2.5 px-2 text-center font-semibold text-slate-400">0</td>
-            <td class="py-2.5 px-2 text-center font-extrabold text-cyan-300">0</td>
-          </tr>
-        
-          <tr class="transition hover:bg-slate-800/40 opacity-80">
-            <td class="py-2.5 px-2 text-center">
-              <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg text-xs font-extrabold bg-slate-800 text-slate-400 border border-slate-700">
-                5
-              </span>
-            </td>
-            <td class="py-2.5 px-2">
-              <div class="flex items-center gap-2">
-                
-                  <span class="w-5 h-5 rounded-md bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 flex items-center justify-center shrink-0" title="Équipe masquée">
-                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
-                  </span>
-                  <span class="font-bold text-indigo-200 italic truncate max-w-[160px] sm:max-w-[200px]">Équipe mystère #5</span>
-                
-              </div>
-            </td>
-            <td class="py-2.5 px-2 text-center font-bold text-emerald-400">0</td>
-            <td class="py-2.5 px-2 text-center font-semibold text-rose-400">0</td>
-            <td class="py-2.5 px-2 text-center text-slate-300">0</td>
-            <td class="py-2.5 px-2 text-center text-slate-400">0</td>
-            <td class="py-2.5 px-2 text-center font-semibold text-slate-400">0</td>
-            <td class="py-2.5 px-2 text-center font-extrabold text-cyan-300">0</td>
-          </tr>
-        
-          <tr class="transition hover:bg-slate-800/40 opacity-80">
-            <td class="py-2.5 px-2 text-center">
-              <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg text-xs font-extrabold bg-slate-800 text-slate-400 border border-slate-700">
-                6
-              </span>
-            </td>
-            <td class="py-2.5 px-2">
-              <div class="flex items-center gap-2">
-                
-                  <span class="w-5 h-5 rounded-md bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 flex items-center justify-center shrink-0" title="Équipe masquée">
-                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
-                  </span>
-                  <span class="font-bold text-indigo-200 italic truncate max-w-[160px] sm:max-w-[200px]">Équipe mystère #6</span>
-                
-              </div>
-            </td>
-            <td class="py-2.5 px-2 text-center font-bold text-emerald-400">0</td>
-            <td class="py-2.5 px-2 text-center font-semibold text-rose-400">0</td>
-            <td class="py-2.5 px-2 text-center text-slate-300">0</td>
-            <td class="py-2.5 px-2 text-center text-slate-400">0</td>
-            <td class="py-2.5 px-2 text-center font-semibold text-slate-400">0</td>
-            <td class="py-2.5 px-2 text-center font-extrabold text-cyan-300">0</td>
-          </tr>
-        </tbody>
+                <!-- Populated by JS -->
+              </tbody>
             </table>
           </div>
 
@@ -1115,14 +419,16 @@
           <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
             <div>
               <h2 class="font-display text-xl font-bold text-white flex items-center gap-2">
-                <svg class="w-5 h-5 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                <svg class="w-5 h-5 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
                 Phase 2 — Arbre des Playoffs (Top 4)
               </h2>
               <p class="text-xs text-slate-400 mt-0.5">
                 Alimenté automatiquement par le classement Suisse • Cliquez sur un score pour valider le vainqueur
               </p>
             </div>
-            <span id="playoffs-status-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">Projection en direct (0/9 matchs Swiss)</span>
+            <span id="playoffs-status-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-slate-800 text-slate-300 border border-slate-700">
+              En attente de la Phase Suisse
+            </span>
           </div>
 
           <!-- Visual Tree Grid -->
@@ -1130,196 +436,18 @@
             
             <!-- Column 1: Semifinals (Bo3) -->
             <div class="lg:col-span-6 space-y-6">
-              <div id="playoff-sf1-container" class="bracket-connector-top">
-        <div class="rounded-2xl border border-blue-500/30 bg-slate-950/80 p-4 transition">
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-blue-400">
-              Demi-finale 1 (Bo3)
-            </span>
-            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-900 text-slate-400 border border-slate-800">
-              À jouer
-            </span>
-          </div>
-
-          <div class="space-y-2">
-            <!-- Team A Row -->
-            <div class="flex items-center justify-between px-3 py-2 rounded-xl border bg-slate-900/90 border-slate-800 text-slate-200">
-              <div class="flex items-center gap-2 min-w-0">
-                <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-slate-800 text-cyan-400 shrink-0">#1</span>
-                <svg class="w-3.5 h-3.5 text-indigo-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
-                <span class="font-bold text-sm truncate text-indigo-200 italic">
-                  Équipe mystère #1
-                </span>
-              </div>
-              <span class="font-display text-lg font-extrabold px-2 text-slate-300">
-                -
-              </span>
-            </div>
-
-            <!-- Team B Row -->
-            <div class="flex items-center justify-between px-3 py-2 rounded-xl border bg-slate-900/90 border-slate-800 text-slate-200">
-              <div class="flex items-center gap-2 min-w-0">
-                <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-slate-800 text-orange-400 shrink-0">#4</span>
-                <svg class="w-3.5 h-3.5 text-indigo-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
-                <span class="font-bold text-sm truncate text-indigo-200 italic">
-                  Équipe mystère #4
-                </span>
-              </div>
-              <span class="font-display text-lg font-extrabold px-2 text-slate-300">
-                -
-              </span>
-            </div>
-          </div>
-
-          
-            <div class="mt-3 pt-2.5 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-1.5">
-              <span class="text-[10px] font-semibold uppercase text-slate-500">Score rapide :</span>
-              <div class="flex flex-wrap gap-1">
-                
-                    <button onclick="setPlayoffScore('sf1', 2, 0)" class="px-2 py-1 rounded-lg text-xs font-bold transition bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700/80">
-                      2-0
-                    </button>
-                  
-                    <button onclick="setPlayoffScore('sf1', 2, 1)" class="px-2 py-1 rounded-lg text-xs font-bold transition bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700/80">
-                      2-1
-                    </button>
-                  
-                    <button onclick="setPlayoffScore('sf1', 1, 2)" class="px-2 py-1 rounded-lg text-xs font-bold transition bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700/80">
-                      1-2
-                    </button>
-                  
-                    <button onclick="setPlayoffScore('sf1', 0, 2)" class="px-2 py-1 rounded-lg text-xs font-bold transition bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700/80">
-                      0-2
-                    </button>
-                  
-              </div>
-            </div>
-          
-        </div>
-      </div>
-              <div id="playoff-sf2-container" class="bracket-connector-bottom">
-        <div class="rounded-2xl border border-blue-500/30 bg-slate-950/80 p-4 transition">
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-blue-400">
-              Demi-finale 2 (Bo3)
-            </span>
-            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-900 text-slate-400 border border-slate-800">
-              À jouer
-            </span>
-          </div>
-
-          <div class="space-y-2">
-            <!-- Team A Row -->
-            <div class="flex items-center justify-between px-3 py-2 rounded-xl border bg-slate-900/90 border-slate-800 text-slate-200">
-              <div class="flex items-center gap-2 min-w-0">
-                <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-slate-800 text-cyan-400 shrink-0">#2</span>
-                <svg class="w-3.5 h-3.5 text-indigo-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
-                <span class="font-bold text-sm truncate text-indigo-200 italic">
-                  Équipe mystère #2
-                </span>
-              </div>
-              <span class="font-display text-lg font-extrabold px-2 text-slate-300">
-                -
-              </span>
-            </div>
-
-            <!-- Team B Row -->
-            <div class="flex items-center justify-between px-3 py-2 rounded-xl border bg-slate-900/90 border-slate-800 text-slate-200">
-              <div class="flex items-center gap-2 min-w-0">
-                <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-slate-800 text-orange-400 shrink-0">#3</span>
-                <svg class="w-3.5 h-3.5 text-indigo-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
-                <span class="font-bold text-sm truncate text-indigo-200 italic">
-                  Équipe mystère #3
-                </span>
-              </div>
-              <span class="font-display text-lg font-extrabold px-2 text-slate-300">
-                -
-              </span>
-            </div>
-          </div>
-
-          
-            <div class="mt-3 pt-2.5 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-1.5">
-              <span class="text-[10px] font-semibold uppercase text-slate-500">Score rapide :</span>
-              <div class="flex flex-wrap gap-1">
-                
-                    <button onclick="setPlayoffScore('sf2', 2, 0)" class="px-2 py-1 rounded-lg text-xs font-bold transition bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700/80">
-                      2-0
-                    </button>
-                  
-                    <button onclick="setPlayoffScore('sf2', 2, 1)" class="px-2 py-1 rounded-lg text-xs font-bold transition bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700/80">
-                      2-1
-                    </button>
-                  
-                    <button onclick="setPlayoffScore('sf2', 1, 2)" class="px-2 py-1 rounded-lg text-xs font-bold transition bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700/80">
-                      1-2
-                    </button>
-                  
-                    <button onclick="setPlayoffScore('sf2', 0, 2)" class="px-2 py-1 rounded-lg text-xs font-bold transition bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700/80">
-                      0-2
-                    </button>
-                  
-              </div>
-            </div>
-          
-        </div>
-      </div>
+              <div id="playoff-sf1-container" class="bracket-connector-top"></div>
+              <div id="playoff-sf2-container" class="bracket-connector-bottom"></div>
             </div>
 
             <!-- Column 2: Grand Final (Bo5) & Champion -->
             <div class="lg:col-span-6 space-y-5 relative">
-              <div id="playoff-final-container" class="bracket-connector-final relative">
-        <div class="rounded-2xl border border-orange-500/40 bg-slate-950/90 shadow-lg shadow-orange-500/5 p-4 transition">
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-orange-400">
-              Grande Finale (Bo5)
-            </span>
-            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-900 text-slate-400 border border-slate-800">
-              En attente
-            </span>
-          </div>
-
-          <div class="space-y-2">
-            <!-- Team A Row -->
-            <div class="flex items-center justify-between px-3 py-2 rounded-xl border bg-slate-900/90 border-slate-800 text-slate-200">
-              <div class="flex items-center gap-2 min-w-0">
-                <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-slate-800 text-cyan-400 shrink-0">Vainqueur DF1</span>
-                
-                <span class="font-bold text-sm truncate text-slate-500 italic">
-                  Vainqueur DF1
-                </span>
-              </div>
-              <span class="font-display text-lg font-extrabold px-2 text-slate-300">
-                -
-              </span>
-            </div>
-
-            <!-- Team B Row -->
-            <div class="flex items-center justify-between px-3 py-2 rounded-xl border bg-slate-900/90 border-slate-800 text-slate-200">
-              <div class="flex items-center gap-2 min-w-0">
-                <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-slate-800 text-orange-400 shrink-0">Vainqueur DF2</span>
-                
-                <span class="font-bold text-sm truncate text-slate-500 italic">
-                  Vainqueur DF2
-                </span>
-              </div>
-              <span class="font-display text-lg font-extrabold px-2 text-slate-300">
-                -
-              </span>
-            </div>
-          </div>
-
-          
-        </div>
-      </div>
+              <div id="playoff-final-container" class="bracket-connector-final relative"></div>
               
               <!-- Champion Box -->
-              <div id="champion-card" class="rounded-2xl border border-dashed border-slate-700 bg-slate-950/60 p-4 text-center">
-          <div class="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center justify-center gap-1.5">
-            <span>🏆</span> Champion du Tournoi
-          </div>
-          <div class="text-sm text-slate-500 mt-1 font-medium">En attente de la Grande Finale (Bo5)</div>
-        </div>
+              <div id="champion-card" class="rounded-2xl border border-slate-700/80 bg-slate-950/90 p-4 text-center transition-all duration-500">
+                <!-- Populated by JS -->
+              </div>
             </div>
 
           </div>
@@ -1350,213 +478,11 @@
                 <h3 class="font-display text-lg font-bold text-cyan-400">Ronde 1 (Bo3)</h3>
                 <span class="text-[11px] text-slate-400">Matchs initiaux • ~0h35</span>
               </div>
-              <span id="r1-progress" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-900 text-slate-300 border border-slate-800">0/3 joués</span>
-            </div>
-            <div id="round-1-matches" class="space-y-3.5 flex-1">
-        <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3.5 transition">
-          <div class="flex items-center justify-between mb-2.5">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-              Match 1
-            </span>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
-              À jouer
-            </span>
-          </div>
-
-          <div class="space-y-2">
-            <!-- Team A -->
-            <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border bg-slate-950/70 border-slate-800/90">
-              <div class="flex-1 min-w-0">
-                
-          <select onchange="setSwissTeam('r1m1', 'A', this.value)" class="w-full bg-slate-950/90 border border-slate-700/80 focus:border-cyan-400 rounded-lg px-2 py-1 text-xs sm:text-sm font-bold text-indigo-200 focus:outline-none">
-            <option value="">-- À définir --</option>
-            <option value="t1" selected="">Équipe mystère #1</option><option value="t2">Équipe mystère #2</option><option value="t3">Équipe mystère #3</option><option value="t4">Équipe mystère #4</option><option value="t5">Équipe mystère #5</option><option value="t6">Équipe mystère #6</option>
-          </select>
-        
-              </div>
-              <span class="font-display text-lg font-extrabold px-1.5 text-slate-300">
-                -
+              <span id="r1-progress" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-900 text-slate-300 border border-slate-800">
+                0/3 joués
               </span>
             </div>
-
-            <!-- Team B -->
-            <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border bg-slate-950/70 border-slate-800/90">
-              <div class="flex-1 min-w-0">
-                
-          <select onchange="setSwissTeam('r1m1', 'B', this.value)" class="w-full bg-slate-950/90 border border-slate-700/80 focus:border-cyan-400 rounded-lg px-2 py-1 text-xs sm:text-sm font-bold text-indigo-200 focus:outline-none">
-            <option value="">-- À définir --</option>
-            <option value="t1">Équipe mystère #1</option><option value="t2">Équipe mystère #2</option><option value="t3">Équipe mystère #3</option><option value="t4" selected="">Équipe mystère #4</option><option value="t5">Équipe mystère #5</option><option value="t6">Équipe mystère #6</option>
-          </select>
-        
-              </div>
-              <span class="font-display text-lg font-extrabold px-1.5 text-slate-300">
-                -
-              </span>
-            </div>
-          </div>
-
-          
-            <div class="mt-2.5 pt-2 border-t border-slate-800/80 flex items-center justify-between gap-1">
-              <span class="text-[10px] font-semibold text-slate-500">Score :</span>
-              <div class="flex items-center gap-1">
-                
-                    <button onclick="setSwissScore('r1m1', 2, 0)" class="px-2 py-0.5 rounded-md text-xs font-bold transition bg-slate-950 hover:bg-slate-800 text-slate-300 border border-slate-800">
-                      2-0
-                    </button>
-                  
-                    <button onclick="setSwissScore('r1m1', 2, 1)" class="px-2 py-0.5 rounded-md text-xs font-bold transition bg-slate-950 hover:bg-slate-800 text-slate-300 border border-slate-800">
-                      2-1
-                    </button>
-                  
-                    <button onclick="setSwissScore('r1m1', 1, 2)" class="px-2 py-0.5 rounded-md text-xs font-bold transition bg-slate-950 hover:bg-slate-800 text-slate-300 border border-slate-800">
-                      1-2
-                    </button>
-                  
-                    <button onclick="setSwissScore('r1m1', 0, 2)" class="px-2 py-0.5 rounded-md text-xs font-bold transition bg-slate-950 hover:bg-slate-800 text-slate-300 border border-slate-800">
-                      0-2
-                    </button>
-                  
-              </div>
-            </div>
-          
-        </div>
-      
-        <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3.5 transition">
-          <div class="flex items-center justify-between mb-2.5">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-              Match 2
-            </span>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
-              À jouer
-            </span>
-          </div>
-
-          <div class="space-y-2">
-            <!-- Team A -->
-            <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border bg-slate-950/70 border-slate-800/90">
-              <div class="flex-1 min-w-0">
-                
-          <select onchange="setSwissTeam('r1m2', 'A', this.value)" class="w-full bg-slate-950/90 border border-slate-700/80 focus:border-cyan-400 rounded-lg px-2 py-1 text-xs sm:text-sm font-bold text-indigo-200 focus:outline-none">
-            <option value="">-- À définir --</option>
-            <option value="t1">Équipe mystère #1</option><option value="t2" selected="">Équipe mystère #2</option><option value="t3">Équipe mystère #3</option><option value="t4">Équipe mystère #4</option><option value="t5">Équipe mystère #5</option><option value="t6">Équipe mystère #6</option>
-          </select>
-        
-              </div>
-              <span class="font-display text-lg font-extrabold px-1.5 text-slate-300">
-                -
-              </span>
-            </div>
-
-            <!-- Team B -->
-            <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border bg-slate-950/70 border-slate-800/90">
-              <div class="flex-1 min-w-0">
-                
-          <select onchange="setSwissTeam('r1m2', 'B', this.value)" class="w-full bg-slate-950/90 border border-slate-700/80 focus:border-cyan-400 rounded-lg px-2 py-1 text-xs sm:text-sm font-bold text-indigo-200 focus:outline-none">
-            <option value="">-- À définir --</option>
-            <option value="t1">Équipe mystère #1</option><option value="t2">Équipe mystère #2</option><option value="t3">Équipe mystère #3</option><option value="t4">Équipe mystère #4</option><option value="t5" selected="">Équipe mystère #5</option><option value="t6">Équipe mystère #6</option>
-          </select>
-        
-              </div>
-              <span class="font-display text-lg font-extrabold px-1.5 text-slate-300">
-                -
-              </span>
-            </div>
-          </div>
-
-          
-            <div class="mt-2.5 pt-2 border-t border-slate-800/80 flex items-center justify-between gap-1">
-              <span class="text-[10px] font-semibold text-slate-500">Score :</span>
-              <div class="flex items-center gap-1">
-                
-                    <button onclick="setSwissScore('r1m2', 2, 0)" class="px-2 py-0.5 rounded-md text-xs font-bold transition bg-slate-950 hover:bg-slate-800 text-slate-300 border border-slate-800">
-                      2-0
-                    </button>
-                  
-                    <button onclick="setSwissScore('r1m2', 2, 1)" class="px-2 py-0.5 rounded-md text-xs font-bold transition bg-slate-950 hover:bg-slate-800 text-slate-300 border border-slate-800">
-                      2-1
-                    </button>
-                  
-                    <button onclick="setSwissScore('r1m2', 1, 2)" class="px-2 py-0.5 rounded-md text-xs font-bold transition bg-slate-950 hover:bg-slate-800 text-slate-300 border border-slate-800">
-                      1-2
-                    </button>
-                  
-                    <button onclick="setSwissScore('r1m2', 0, 2)" class="px-2 py-0.5 rounded-md text-xs font-bold transition bg-slate-950 hover:bg-slate-800 text-slate-300 border border-slate-800">
-                      0-2
-                    </button>
-                  
-              </div>
-            </div>
-          
-        </div>
-      
-        <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3.5 transition">
-          <div class="flex items-center justify-between mb-2.5">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-              Match 3
-            </span>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
-              À jouer
-            </span>
-          </div>
-
-          <div class="space-y-2">
-            <!-- Team A -->
-            <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border bg-slate-950/70 border-slate-800/90">
-              <div class="flex-1 min-w-0">
-                
-          <select onchange="setSwissTeam('r1m3', 'A', this.value)" class="w-full bg-slate-950/90 border border-slate-700/80 focus:border-cyan-400 rounded-lg px-2 py-1 text-xs sm:text-sm font-bold text-indigo-200 focus:outline-none">
-            <option value="">-- À définir --</option>
-            <option value="t1">Équipe mystère #1</option><option value="t2">Équipe mystère #2</option><option value="t3" selected="">Équipe mystère #3</option><option value="t4">Équipe mystère #4</option><option value="t5">Équipe mystère #5</option><option value="t6">Équipe mystère #6</option>
-          </select>
-        
-              </div>
-              <span class="font-display text-lg font-extrabold px-1.5 text-slate-300">
-                -
-              </span>
-            </div>
-
-            <!-- Team B -->
-            <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border bg-slate-950/70 border-slate-800/90">
-              <div class="flex-1 min-w-0">
-                
-          <select onchange="setSwissTeam('r1m3', 'B', this.value)" class="w-full bg-slate-950/90 border border-slate-700/80 focus:border-cyan-400 rounded-lg px-2 py-1 text-xs sm:text-sm font-bold text-indigo-200 focus:outline-none">
-            <option value="">-- À définir --</option>
-            <option value="t1">Équipe mystère #1</option><option value="t2">Équipe mystère #2</option><option value="t3">Équipe mystère #3</option><option value="t4">Équipe mystère #4</option><option value="t5">Équipe mystère #5</option><option value="t6" selected="">Équipe mystère #6</option>
-          </select>
-        
-              </div>
-              <span class="font-display text-lg font-extrabold px-1.5 text-slate-300">
-                -
-              </span>
-            </div>
-          </div>
-
-          
-            <div class="mt-2.5 pt-2 border-t border-slate-800/80 flex items-center justify-between gap-1">
-              <span class="text-[10px] font-semibold text-slate-500">Score :</span>
-              <div class="flex items-center gap-1">
-                
-                    <button onclick="setSwissScore('r1m3', 2, 0)" class="px-2 py-0.5 rounded-md text-xs font-bold transition bg-slate-950 hover:bg-slate-800 text-slate-300 border border-slate-800">
-                      2-0
-                    </button>
-                  
-                    <button onclick="setSwissScore('r1m3', 2, 1)" class="px-2 py-0.5 rounded-md text-xs font-bold transition bg-slate-950 hover:bg-slate-800 text-slate-300 border border-slate-800">
-                      2-1
-                    </button>
-                  
-                    <button onclick="setSwissScore('r1m3', 1, 2)" class="px-2 py-0.5 rounded-md text-xs font-bold transition bg-slate-950 hover:bg-slate-800 text-slate-300 border border-slate-800">
-                      1-2
-                    </button>
-                  
-                    <button onclick="setSwissScore('r1m3', 0, 2)" class="px-2 py-0.5 rounded-md text-xs font-bold transition bg-slate-950 hover:bg-slate-800 text-slate-300 border border-slate-800">
-                      0-2
-                    </button>
-                  
-              </div>
-            </div>
-          
-        </div>
-      </div>
+            <div id="round-1-matches" class="space-y-3.5 flex-1"></div>
           </div>
 
           <!-- Round 2 -->
@@ -1567,146 +493,11 @@
                 <span class="text-[11px] text-slate-400">1-0 vs 1-0 / 0-1 vs 0-1 • ~1h10</span>
               </div>
               <button onclick="generateSwissRound(2)" class="orga-only px-2.5 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-300 text-xs font-bold transition flex items-center gap-1" title="Générer automatiquement les affiches de la Ronde 2">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
                 Générer R2
               </button>
             </div>
-            <div id="round-2-matches" class="space-y-3.5 flex-1">
-        <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3.5 transition">
-          <div class="flex items-center justify-between mb-2.5">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-              Match 1
-            </span>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-800 text-slate-500">
-              À définir
-            </span>
-          </div>
-
-          <div class="space-y-2">
-            <!-- Team A -->
-            <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border bg-slate-950/70 border-slate-800/90">
-              <div class="flex-1 min-w-0">
-                
-          <select onchange="setSwissTeam('r2m1', 'A', this.value)" class="w-full bg-slate-950/90 border border-slate-700/80 focus:border-cyan-400 rounded-lg px-2 py-1 text-xs sm:text-sm font-bold text-white focus:outline-none">
-            <option value="">-- À définir --</option>
-            <option value="t1">Équipe mystère #1</option><option value="t2">Équipe mystère #2</option><option value="t3">Équipe mystère #3</option><option value="t4">Équipe mystère #4</option><option value="t5">Équipe mystère #5</option><option value="t6">Équipe mystère #6</option>
-          </select>
-        
-              </div>
-              <span class="font-display text-lg font-extrabold px-1.5 text-slate-300">
-                -
-              </span>
-            </div>
-
-            <!-- Team B -->
-            <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border bg-slate-950/70 border-slate-800/90">
-              <div class="flex-1 min-w-0">
-                
-          <select onchange="setSwissTeam('r2m1', 'B', this.value)" class="w-full bg-slate-950/90 border border-slate-700/80 focus:border-cyan-400 rounded-lg px-2 py-1 text-xs sm:text-sm font-bold text-white focus:outline-none">
-            <option value="">-- À définir --</option>
-            <option value="t1">Équipe mystère #1</option><option value="t2">Équipe mystère #2</option><option value="t3">Équipe mystère #3</option><option value="t4">Équipe mystère #4</option><option value="t5">Équipe mystère #5</option><option value="t6">Équipe mystère #6</option>
-          </select>
-        
-              </div>
-              <span class="font-display text-lg font-extrabold px-1.5 text-slate-300">
-                -
-              </span>
-            </div>
-          </div>
-
-          
-        </div>
-      
-        <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3.5 transition">
-          <div class="flex items-center justify-between mb-2.5">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-              Match 2
-            </span>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-800 text-slate-500">
-              À définir
-            </span>
-          </div>
-
-          <div class="space-y-2">
-            <!-- Team A -->
-            <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border bg-slate-950/70 border-slate-800/90">
-              <div class="flex-1 min-w-0">
-                
-          <select onchange="setSwissTeam('r2m2', 'A', this.value)" class="w-full bg-slate-950/90 border border-slate-700/80 focus:border-cyan-400 rounded-lg px-2 py-1 text-xs sm:text-sm font-bold text-white focus:outline-none">
-            <option value="">-- À définir --</option>
-            <option value="t1">Équipe mystère #1</option><option value="t2">Équipe mystère #2</option><option value="t3">Équipe mystère #3</option><option value="t4">Équipe mystère #4</option><option value="t5">Équipe mystère #5</option><option value="t6">Équipe mystère #6</option>
-          </select>
-        
-              </div>
-              <span class="font-display text-lg font-extrabold px-1.5 text-slate-300">
-                -
-              </span>
-            </div>
-
-            <!-- Team B -->
-            <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border bg-slate-950/70 border-slate-800/90">
-              <div class="flex-1 min-w-0">
-                
-          <select onchange="setSwissTeam('r2m2', 'B', this.value)" class="w-full bg-slate-950/90 border border-slate-700/80 focus:border-cyan-400 rounded-lg px-2 py-1 text-xs sm:text-sm font-bold text-white focus:outline-none">
-            <option value="">-- À définir --</option>
-            <option value="t1">Équipe mystère #1</option><option value="t2">Équipe mystère #2</option><option value="t3">Équipe mystère #3</option><option value="t4">Équipe mystère #4</option><option value="t5">Équipe mystère #5</option><option value="t6">Équipe mystère #6</option>
-          </select>
-        
-              </div>
-              <span class="font-display text-lg font-extrabold px-1.5 text-slate-300">
-                -
-              </span>
-            </div>
-          </div>
-
-          
-        </div>
-      
-        <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3.5 transition">
-          <div class="flex items-center justify-between mb-2.5">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-              Match 3
-            </span>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-800 text-slate-500">
-              À définir
-            </span>
-          </div>
-
-          <div class="space-y-2">
-            <!-- Team A -->
-            <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border bg-slate-950/70 border-slate-800/90">
-              <div class="flex-1 min-w-0">
-                
-          <select onchange="setSwissTeam('r2m3', 'A', this.value)" class="w-full bg-slate-950/90 border border-slate-700/80 focus:border-cyan-400 rounded-lg px-2 py-1 text-xs sm:text-sm font-bold text-white focus:outline-none">
-            <option value="">-- À définir --</option>
-            <option value="t1">Équipe mystère #1</option><option value="t2">Équipe mystère #2</option><option value="t3">Équipe mystère #3</option><option value="t4">Équipe mystère #4</option><option value="t5">Équipe mystère #5</option><option value="t6">Équipe mystère #6</option>
-          </select>
-        
-              </div>
-              <span class="font-display text-lg font-extrabold px-1.5 text-slate-300">
-                -
-              </span>
-            </div>
-
-            <!-- Team B -->
-            <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border bg-slate-950/70 border-slate-800/90">
-              <div class="flex-1 min-w-0">
-                
-          <select onchange="setSwissTeam('r2m3', 'B', this.value)" class="w-full bg-slate-950/90 border border-slate-700/80 focus:border-cyan-400 rounded-lg px-2 py-1 text-xs sm:text-sm font-bold text-white focus:outline-none">
-            <option value="">-- À définir --</option>
-            <option value="t1">Équipe mystère #1</option><option value="t2">Équipe mystère #2</option><option value="t3">Équipe mystère #3</option><option value="t4">Équipe mystère #4</option><option value="t5">Équipe mystère #5</option><option value="t6">Équipe mystère #6</option>
-          </select>
-        
-              </div>
-              <span class="font-display text-lg font-extrabold px-1.5 text-slate-300">
-                -
-              </span>
-            </div>
-          </div>
-
-          
-        </div>
-      </div>
+            <div id="round-2-matches" class="space-y-3.5 flex-1"></div>
           </div>
 
           <!-- Round 3 -->
@@ -1717,146 +508,11 @@
                 <span class="text-[11px] text-slate-400">Qualification Top 4 • ~1h45</span>
               </div>
               <button onclick="generateSwissRound(3)" class="orga-only px-2.5 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-300 text-xs font-bold transition flex items-center gap-1" title="Générer automatiquement les affiches de la Ronde 3">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
                 Générer R3
               </button>
             </div>
-            <div id="round-3-matches" class="space-y-3.5 flex-1">
-        <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3.5 transition">
-          <div class="flex items-center justify-between mb-2.5">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-              Match 1
-            </span>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-800 text-slate-500">
-              À définir
-            </span>
-          </div>
-
-          <div class="space-y-2">
-            <!-- Team A -->
-            <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border bg-slate-950/70 border-slate-800/90">
-              <div class="flex-1 min-w-0">
-                
-          <select onchange="setSwissTeam('r3m1', 'A', this.value)" class="w-full bg-slate-950/90 border border-slate-700/80 focus:border-cyan-400 rounded-lg px-2 py-1 text-xs sm:text-sm font-bold text-white focus:outline-none">
-            <option value="">-- À définir --</option>
-            <option value="t1">Équipe mystère #1</option><option value="t2">Équipe mystère #2</option><option value="t3">Équipe mystère #3</option><option value="t4">Équipe mystère #4</option><option value="t5">Équipe mystère #5</option><option value="t6">Équipe mystère #6</option>
-          </select>
-        
-              </div>
-              <span class="font-display text-lg font-extrabold px-1.5 text-slate-300">
-                -
-              </span>
-            </div>
-
-            <!-- Team B -->
-            <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border bg-slate-950/70 border-slate-800/90">
-              <div class="flex-1 min-w-0">
-                
-          <select onchange="setSwissTeam('r3m1', 'B', this.value)" class="w-full bg-slate-950/90 border border-slate-700/80 focus:border-cyan-400 rounded-lg px-2 py-1 text-xs sm:text-sm font-bold text-white focus:outline-none">
-            <option value="">-- À définir --</option>
-            <option value="t1">Équipe mystère #1</option><option value="t2">Équipe mystère #2</option><option value="t3">Équipe mystère #3</option><option value="t4">Équipe mystère #4</option><option value="t5">Équipe mystère #5</option><option value="t6">Équipe mystère #6</option>
-          </select>
-        
-              </div>
-              <span class="font-display text-lg font-extrabold px-1.5 text-slate-300">
-                -
-              </span>
-            </div>
-          </div>
-
-          
-        </div>
-      
-        <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3.5 transition">
-          <div class="flex items-center justify-between mb-2.5">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-              Match 2
-            </span>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-800 text-slate-500">
-              À définir
-            </span>
-          </div>
-
-          <div class="space-y-2">
-            <!-- Team A -->
-            <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border bg-slate-950/70 border-slate-800/90">
-              <div class="flex-1 min-w-0">
-                
-          <select onchange="setSwissTeam('r3m2', 'A', this.value)" class="w-full bg-slate-950/90 border border-slate-700/80 focus:border-cyan-400 rounded-lg px-2 py-1 text-xs sm:text-sm font-bold text-white focus:outline-none">
-            <option value="">-- À définir --</option>
-            <option value="t1">Équipe mystère #1</option><option value="t2">Équipe mystère #2</option><option value="t3">Équipe mystère #3</option><option value="t4">Équipe mystère #4</option><option value="t5">Équipe mystère #5</option><option value="t6">Équipe mystère #6</option>
-          </select>
-        
-              </div>
-              <span class="font-display text-lg font-extrabold px-1.5 text-slate-300">
-                -
-              </span>
-            </div>
-
-            <!-- Team B -->
-            <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border bg-slate-950/70 border-slate-800/90">
-              <div class="flex-1 min-w-0">
-                
-          <select onchange="setSwissTeam('r3m2', 'B', this.value)" class="w-full bg-slate-950/90 border border-slate-700/80 focus:border-cyan-400 rounded-lg px-2 py-1 text-xs sm:text-sm font-bold text-white focus:outline-none">
-            <option value="">-- À définir --</option>
-            <option value="t1">Équipe mystère #1</option><option value="t2">Équipe mystère #2</option><option value="t3">Équipe mystère #3</option><option value="t4">Équipe mystère #4</option><option value="t5">Équipe mystère #5</option><option value="t6">Équipe mystère #6</option>
-          </select>
-        
-              </div>
-              <span class="font-display text-lg font-extrabold px-1.5 text-slate-300">
-                -
-              </span>
-            </div>
-          </div>
-
-          
-        </div>
-      
-        <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3.5 transition">
-          <div class="flex items-center justify-between mb-2.5">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-              Match 3
-            </span>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-800 text-slate-500">
-              À définir
-            </span>
-          </div>
-
-          <div class="space-y-2">
-            <!-- Team A -->
-            <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border bg-slate-950/70 border-slate-800/90">
-              <div class="flex-1 min-w-0">
-                
-          <select onchange="setSwissTeam('r3m3', 'A', this.value)" class="w-full bg-slate-950/90 border border-slate-700/80 focus:border-cyan-400 rounded-lg px-2 py-1 text-xs sm:text-sm font-bold text-white focus:outline-none">
-            <option value="">-- À définir --</option>
-            <option value="t1">Équipe mystère #1</option><option value="t2">Équipe mystère #2</option><option value="t3">Équipe mystère #3</option><option value="t4">Équipe mystère #4</option><option value="t5">Équipe mystère #5</option><option value="t6">Équipe mystère #6</option>
-          </select>
-        
-              </div>
-              <span class="font-display text-lg font-extrabold px-1.5 text-slate-300">
-                -
-              </span>
-            </div>
-
-            <!-- Team B -->
-            <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border bg-slate-950/70 border-slate-800/90">
-              <div class="flex-1 min-w-0">
-                
-          <select onchange="setSwissTeam('r3m3', 'B', this.value)" class="w-full bg-slate-950/90 border border-slate-700/80 focus:border-cyan-400 rounded-lg px-2 py-1 text-xs sm:text-sm font-bold text-white focus:outline-none">
-            <option value="">-- À définir --</option>
-            <option value="t1">Équipe mystère #1</option><option value="t2">Équipe mystère #2</option><option value="t3">Équipe mystère #3</option><option value="t4">Équipe mystère #4</option><option value="t5">Équipe mystère #5</option><option value="t6">Équipe mystère #6</option>
-          </select>
-        
-              </div>
-              <span class="font-display text-lg font-extrabold px-1.5 text-slate-300">
-                -
-              </span>
-            </div>
-          </div>
-
-          
-        </div>
-      </div>
+            <div id="round-3-matches" class="space-y-3.5 flex-1"></div>
           </div>
 
         </div>
@@ -1871,521 +527,31 @@
       <!-- Search & Info Bar -->
       <div class="bg-slate-900/85 border border-slate-800 rounded-2xl p-5 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h2 class="font-display text-2xl font-bold text-white">Équipes Inscrites &amp; Compositions</h2>
+          <h2 class="font-display text-2xl font-bold text-white">Équipes Inscrites & Compositions</h2>
           <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
             Recherchez votre pseudo Epic ou Discord pour trouver immédiatement votre équipe et votre prochain match.
           </p>
         </div>
 
         <div class="relative w-full md:w-96">
-          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-          <input id="player-search-input" type="text" oninput="handleSearch(this.value)" placeholder="Recherche désactivée avant le reveal des équipes..." class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-xl pl-10 pr-9 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none transition disabled:opacity-50 disabled:cursor-not-allowed" disabled="">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input 
+            id="player-search-input" 
+            type="text" 
+            oninput="handleSearch(this.value)" 
+            placeholder="Rechercher un joueur, pseudo Epic, Discord..." 
+            class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-xl pl-10 pr-9 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none transition disabled:opacity-50 disabled:cursor-not-allowed"
+          />
           <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
           </button>
         </div>
       </div>
 
       <!-- Teams Grid -->
       <div id="teams-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-            <div class="bg-slate-900/85 border border-indigo-500/35 rounded-2xl p-5 shadow-xl flex flex-col justify-between relative overflow-hidden">
-              <div class="absolute inset-0 bg-gradient-to-br from-indigo-500/[0.06] via-transparent to-purple-500/[0.06] pointer-events-none"></div>
-              
-              <div class="relative z-10">
-                <div class="flex items-center justify-between gap-2 pb-4 border-b border-slate-800/90">
-                  <div class="flex items-center gap-2">
-                    <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
-                      #1 Suisse (0V - 0D)
-                    </span>
-                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
-                      Trio formé
-                    </span>
-                  </div>
-
-                  
-                    <button onclick="revealSingleTeam('t1')" class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-slate-950 font-extrabold text-xs transition flex items-center gap-1 shadow-md">
-                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
-                      Révéler
-                    </button>
-                  
-                </div>
-
-                <div class="mt-3 flex items-center gap-2.5">
-                  <div class="w-9 h-9 rounded-xl bg-indigo-500/20 border border-indigo-400/40 text-indigo-300 flex items-center justify-center shrink-0">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
-                  </div>
-                  <div>
-                    <h3 class="font-display text-2xl font-bold text-indigo-200 italic">Équipe mystère #1</h3>
-                    <p class="text-xs text-indigo-300/80 font-medium">Composition secrète — Révélation imminente</p>
-                  </div>
-                </div>
-
-                <!-- Blurred / Redacted Roster Slots -->
-                <div class="py-4 space-y-2.5 select-none">
-                  
-                    <div class="p-3 rounded-xl border border-slate-800/80 bg-slate-950/60 flex items-center justify-between gap-2">
-                      <div class="flex items-center gap-2.5">
-                        <span class="w-6 h-6 rounded-lg bg-slate-900 border border-slate-800 text-slate-500 font-display font-bold text-xs flex items-center justify-center">?</span>
-                        <div>
-                          <div class="h-3.5 w-28 rounded bg-slate-800/90 blur-[2px]"></div>
-                          <div class="h-2.5 w-20 rounded bg-slate-800/60 mt-1.5 blur-[2px]"></div>
-                        </div>
-                      </div>
-                      <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-900 text-slate-500 border border-slate-800">
-                        Joueur 1
-                      </span>
-                    </div>
-                  
-                    <div class="p-3 rounded-xl border border-slate-800/80 bg-slate-950/60 flex items-center justify-between gap-2">
-                      <div class="flex items-center gap-2.5">
-                        <span class="w-6 h-6 rounded-lg bg-slate-900 border border-slate-800 text-slate-500 font-display font-bold text-xs flex items-center justify-center">?</span>
-                        <div>
-                          <div class="h-3.5 w-28 rounded bg-slate-800/90 blur-[2px]"></div>
-                          <div class="h-2.5 w-20 rounded bg-slate-800/60 mt-1.5 blur-[2px]"></div>
-                        </div>
-                      </div>
-                      <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-900 text-slate-500 border border-slate-800">
-                        Joueur 2
-                      </span>
-                    </div>
-                  
-                    <div class="p-3 rounded-xl border border-slate-800/80 bg-slate-950/60 flex items-center justify-between gap-2">
-                      <div class="flex items-center gap-2.5">
-                        <span class="w-6 h-6 rounded-lg bg-slate-900 border border-slate-800 text-slate-500 font-display font-bold text-xs flex items-center justify-center">?</span>
-                        <div>
-                          <div class="h-3.5 w-28 rounded bg-slate-800/90 blur-[2px]"></div>
-                          <div class="h-2.5 w-20 rounded bg-slate-800/60 mt-1.5 blur-[2px]"></div>
-                        </div>
-                      </div>
-                      <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-900 text-slate-500 border border-slate-800">
-                        Joueur 3
-                      </span>
-                    </div>
-                  
-                </div>
-              </div>
-
-              <div class="relative z-10 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs">
-                <span class="text-slate-400 font-medium">Prochain match :</span>
-                <span class="font-bold text-indigo-300 truncate max-w-[190px]">Ronde 1 vs Équipe mystère #4</span>
-              </div>
-            </div>
-          
-            <div class="bg-slate-900/85 border border-indigo-500/35 rounded-2xl p-5 shadow-xl flex flex-col justify-between relative overflow-hidden">
-              <div class="absolute inset-0 bg-gradient-to-br from-indigo-500/[0.06] via-transparent to-purple-500/[0.06] pointer-events-none"></div>
-              
-              <div class="relative z-10">
-                <div class="flex items-center justify-between gap-2 pb-4 border-b border-slate-800/90">
-                  <div class="flex items-center gap-2">
-                    <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
-                      #2 Suisse (0V - 0D)
-                    </span>
-                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
-                      Trio formé
-                    </span>
-                  </div>
-
-                  
-                    <button onclick="revealSingleTeam('t2')" class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-slate-950 font-extrabold text-xs transition flex items-center gap-1 shadow-md">
-                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
-                      Révéler
-                    </button>
-                  
-                </div>
-
-                <div class="mt-3 flex items-center gap-2.5">
-                  <div class="w-9 h-9 rounded-xl bg-indigo-500/20 border border-indigo-400/40 text-indigo-300 flex items-center justify-center shrink-0">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
-                  </div>
-                  <div>
-                    <h3 class="font-display text-2xl font-bold text-indigo-200 italic">Équipe mystère #2</h3>
-                    <p class="text-xs text-indigo-300/80 font-medium">Composition secrète — Révélation imminente</p>
-                  </div>
-                </div>
-
-                <!-- Blurred / Redacted Roster Slots -->
-                <div class="py-4 space-y-2.5 select-none">
-                  
-                    <div class="p-3 rounded-xl border border-slate-800/80 bg-slate-950/60 flex items-center justify-between gap-2">
-                      <div class="flex items-center gap-2.5">
-                        <span class="w-6 h-6 rounded-lg bg-slate-900 border border-slate-800 text-slate-500 font-display font-bold text-xs flex items-center justify-center">?</span>
-                        <div>
-                          <div class="h-3.5 w-28 rounded bg-slate-800/90 blur-[2px]"></div>
-                          <div class="h-2.5 w-20 rounded bg-slate-800/60 mt-1.5 blur-[2px]"></div>
-                        </div>
-                      </div>
-                      <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-900 text-slate-500 border border-slate-800">
-                        Joueur 1
-                      </span>
-                    </div>
-                  
-                    <div class="p-3 rounded-xl border border-slate-800/80 bg-slate-950/60 flex items-center justify-between gap-2">
-                      <div class="flex items-center gap-2.5">
-                        <span class="w-6 h-6 rounded-lg bg-slate-900 border border-slate-800 text-slate-500 font-display font-bold text-xs flex items-center justify-center">?</span>
-                        <div>
-                          <div class="h-3.5 w-28 rounded bg-slate-800/90 blur-[2px]"></div>
-                          <div class="h-2.5 w-20 rounded bg-slate-800/60 mt-1.5 blur-[2px]"></div>
-                        </div>
-                      </div>
-                      <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-900 text-slate-500 border border-slate-800">
-                        Joueur 2
-                      </span>
-                    </div>
-                  
-                    <div class="p-3 rounded-xl border border-slate-800/80 bg-slate-950/60 flex items-center justify-between gap-2">
-                      <div class="flex items-center gap-2.5">
-                        <span class="w-6 h-6 rounded-lg bg-slate-900 border border-slate-800 text-slate-500 font-display font-bold text-xs flex items-center justify-center">?</span>
-                        <div>
-                          <div class="h-3.5 w-28 rounded bg-slate-800/90 blur-[2px]"></div>
-                          <div class="h-2.5 w-20 rounded bg-slate-800/60 mt-1.5 blur-[2px]"></div>
-                        </div>
-                      </div>
-                      <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-900 text-slate-500 border border-slate-800">
-                        Joueur 3
-                      </span>
-                    </div>
-                  
-                </div>
-              </div>
-
-              <div class="relative z-10 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs">
-                <span class="text-slate-400 font-medium">Prochain match :</span>
-                <span class="font-bold text-indigo-300 truncate max-w-[190px]">Ronde 1 vs Équipe mystère #5</span>
-              </div>
-            </div>
-          
-            <div class="bg-slate-900/85 border border-indigo-500/35 rounded-2xl p-5 shadow-xl flex flex-col justify-between relative overflow-hidden">
-              <div class="absolute inset-0 bg-gradient-to-br from-indigo-500/[0.06] via-transparent to-purple-500/[0.06] pointer-events-none"></div>
-              
-              <div class="relative z-10">
-                <div class="flex items-center justify-between gap-2 pb-4 border-b border-slate-800/90">
-                  <div class="flex items-center gap-2">
-                    <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
-                      #3 Suisse (0V - 0D)
-                    </span>
-                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
-                      Trio formé
-                    </span>
-                  </div>
-
-                  
-                    <button onclick="revealSingleTeam('t3')" class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-slate-950 font-extrabold text-xs transition flex items-center gap-1 shadow-md">
-                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
-                      Révéler
-                    </button>
-                  
-                </div>
-
-                <div class="mt-3 flex items-center gap-2.5">
-                  <div class="w-9 h-9 rounded-xl bg-indigo-500/20 border border-indigo-400/40 text-indigo-300 flex items-center justify-center shrink-0">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
-                  </div>
-                  <div>
-                    <h3 class="font-display text-2xl font-bold text-indigo-200 italic">Équipe mystère #3</h3>
-                    <p class="text-xs text-indigo-300/80 font-medium">Composition secrète — Révélation imminente</p>
-                  </div>
-                </div>
-
-                <!-- Blurred / Redacted Roster Slots -->
-                <div class="py-4 space-y-2.5 select-none">
-                  
-                    <div class="p-3 rounded-xl border border-slate-800/80 bg-slate-950/60 flex items-center justify-between gap-2">
-                      <div class="flex items-center gap-2.5">
-                        <span class="w-6 h-6 rounded-lg bg-slate-900 border border-slate-800 text-slate-500 font-display font-bold text-xs flex items-center justify-center">?</span>
-                        <div>
-                          <div class="h-3.5 w-28 rounded bg-slate-800/90 blur-[2px]"></div>
-                          <div class="h-2.5 w-20 rounded bg-slate-800/60 mt-1.5 blur-[2px]"></div>
-                        </div>
-                      </div>
-                      <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-900 text-slate-500 border border-slate-800">
-                        Joueur 1
-                      </span>
-                    </div>
-                  
-                    <div class="p-3 rounded-xl border border-slate-800/80 bg-slate-950/60 flex items-center justify-between gap-2">
-                      <div class="flex items-center gap-2.5">
-                        <span class="w-6 h-6 rounded-lg bg-slate-900 border border-slate-800 text-slate-500 font-display font-bold text-xs flex items-center justify-center">?</span>
-                        <div>
-                          <div class="h-3.5 w-28 rounded bg-slate-800/90 blur-[2px]"></div>
-                          <div class="h-2.5 w-20 rounded bg-slate-800/60 mt-1.5 blur-[2px]"></div>
-                        </div>
-                      </div>
-                      <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-900 text-slate-500 border border-slate-800">
-                        Joueur 2
-                      </span>
-                    </div>
-                  
-                    <div class="p-3 rounded-xl border border-slate-800/80 bg-slate-950/60 flex items-center justify-between gap-2">
-                      <div class="flex items-center gap-2.5">
-                        <span class="w-6 h-6 rounded-lg bg-slate-900 border border-slate-800 text-slate-500 font-display font-bold text-xs flex items-center justify-center">?</span>
-                        <div>
-                          <div class="h-3.5 w-28 rounded bg-slate-800/90 blur-[2px]"></div>
-                          <div class="h-2.5 w-20 rounded bg-slate-800/60 mt-1.5 blur-[2px]"></div>
-                        </div>
-                      </div>
-                      <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-900 text-slate-500 border border-slate-800">
-                        Joueur 3
-                      </span>
-                    </div>
-                  
-                </div>
-              </div>
-
-              <div class="relative z-10 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs">
-                <span class="text-slate-400 font-medium">Prochain match :</span>
-                <span class="font-bold text-indigo-300 truncate max-w-[190px]">Ronde 1 vs Équipe mystère #6</span>
-              </div>
-            </div>
-          
-            <div class="bg-slate-900/85 border border-indigo-500/35 rounded-2xl p-5 shadow-xl flex flex-col justify-between relative overflow-hidden">
-              <div class="absolute inset-0 bg-gradient-to-br from-indigo-500/[0.06] via-transparent to-purple-500/[0.06] pointer-events-none"></div>
-              
-              <div class="relative z-10">
-                <div class="flex items-center justify-between gap-2 pb-4 border-b border-slate-800/90">
-                  <div class="flex items-center gap-2">
-                    <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
-                      #4 Suisse (0V - 0D)
-                    </span>
-                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
-                      Duo + Solo
-                    </span>
-                  </div>
-
-                  
-                    <button onclick="revealSingleTeam('t4')" class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-slate-950 font-extrabold text-xs transition flex items-center gap-1 shadow-md">
-                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
-                      Révéler
-                    </button>
-                  
-                </div>
-
-                <div class="mt-3 flex items-center gap-2.5">
-                  <div class="w-9 h-9 rounded-xl bg-indigo-500/20 border border-indigo-400/40 text-indigo-300 flex items-center justify-center shrink-0">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
-                  </div>
-                  <div>
-                    <h3 class="font-display text-2xl font-bold text-indigo-200 italic">Équipe mystère #4</h3>
-                    <p class="text-xs text-indigo-300/80 font-medium">Composition secrète — Révélation imminente</p>
-                  </div>
-                </div>
-
-                <!-- Blurred / Redacted Roster Slots -->
-                <div class="py-4 space-y-2.5 select-none">
-                  
-                    <div class="p-3 rounded-xl border border-slate-800/80 bg-slate-950/60 flex items-center justify-between gap-2">
-                      <div class="flex items-center gap-2.5">
-                        <span class="w-6 h-6 rounded-lg bg-slate-900 border border-slate-800 text-slate-500 font-display font-bold text-xs flex items-center justify-center">?</span>
-                        <div>
-                          <div class="h-3.5 w-28 rounded bg-slate-800/90 blur-[2px]"></div>
-                          <div class="h-2.5 w-20 rounded bg-slate-800/60 mt-1.5 blur-[2px]"></div>
-                        </div>
-                      </div>
-                      <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-900 text-slate-500 border border-slate-800">
-                        Joueur 1
-                      </span>
-                    </div>
-                  
-                    <div class="p-3 rounded-xl border border-slate-800/80 bg-slate-950/60 flex items-center justify-between gap-2">
-                      <div class="flex items-center gap-2.5">
-                        <span class="w-6 h-6 rounded-lg bg-slate-900 border border-slate-800 text-slate-500 font-display font-bold text-xs flex items-center justify-center">?</span>
-                        <div>
-                          <div class="h-3.5 w-28 rounded bg-slate-800/90 blur-[2px]"></div>
-                          <div class="h-2.5 w-20 rounded bg-slate-800/60 mt-1.5 blur-[2px]"></div>
-                        </div>
-                      </div>
-                      <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-900 text-slate-500 border border-slate-800">
-                        Joueur 2
-                      </span>
-                    </div>
-                  
-                    <div class="p-3 rounded-xl border border-slate-800/80 bg-slate-950/60 flex items-center justify-between gap-2">
-                      <div class="flex items-center gap-2.5">
-                        <span class="w-6 h-6 rounded-lg bg-slate-900 border border-slate-800 text-slate-500 font-display font-bold text-xs flex items-center justify-center">?</span>
-                        <div>
-                          <div class="h-3.5 w-28 rounded bg-slate-800/90 blur-[2px]"></div>
-                          <div class="h-2.5 w-20 rounded bg-slate-800/60 mt-1.5 blur-[2px]"></div>
-                        </div>
-                      </div>
-                      <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-900 text-slate-500 border border-slate-800">
-                        Joueur 3
-                      </span>
-                    </div>
-                  
-                </div>
-              </div>
-
-              <div class="relative z-10 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs">
-                <span class="text-slate-400 font-medium">Prochain match :</span>
-                <span class="font-bold text-indigo-300 truncate max-w-[190px]">Ronde 1 vs Équipe mystère #1</span>
-              </div>
-            </div>
-          
-            <div class="bg-slate-900/85 border border-indigo-500/35 rounded-2xl p-5 shadow-xl flex flex-col justify-between relative overflow-hidden">
-              <div class="absolute inset-0 bg-gradient-to-br from-indigo-500/[0.06] via-transparent to-purple-500/[0.06] pointer-events-none"></div>
-              
-              <div class="relative z-10">
-                <div class="flex items-center justify-between gap-2 pb-4 border-b border-slate-800/90">
-                  <div class="flex items-center gap-2">
-                    <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-slate-800 text-slate-400">
-                      #5 Suisse (0V - 0D)
-                    </span>
-                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
-                      Duo + Solo
-                    </span>
-                  </div>
-
-                  
-                    <button onclick="revealSingleTeam('t5')" class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-slate-950 font-extrabold text-xs transition flex items-center gap-1 shadow-md">
-                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
-                      Révéler
-                    </button>
-                  
-                </div>
-
-                <div class="mt-3 flex items-center gap-2.5">
-                  <div class="w-9 h-9 rounded-xl bg-indigo-500/20 border border-indigo-400/40 text-indigo-300 flex items-center justify-center shrink-0">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
-                  </div>
-                  <div>
-                    <h3 class="font-display text-2xl font-bold text-indigo-200 italic">Équipe mystère #5</h3>
-                    <p class="text-xs text-indigo-300/80 font-medium">Composition secrète — Révélation imminente</p>
-                  </div>
-                </div>
-
-                <!-- Blurred / Redacted Roster Slots -->
-                <div class="py-4 space-y-2.5 select-none">
-                  
-                    <div class="p-3 rounded-xl border border-slate-800/80 bg-slate-950/60 flex items-center justify-between gap-2">
-                      <div class="flex items-center gap-2.5">
-                        <span class="w-6 h-6 rounded-lg bg-slate-900 border border-slate-800 text-slate-500 font-display font-bold text-xs flex items-center justify-center">?</span>
-                        <div>
-                          <div class="h-3.5 w-28 rounded bg-slate-800/90 blur-[2px]"></div>
-                          <div class="h-2.5 w-20 rounded bg-slate-800/60 mt-1.5 blur-[2px]"></div>
-                        </div>
-                      </div>
-                      <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-900 text-slate-500 border border-slate-800">
-                        Joueur 1
-                      </span>
-                    </div>
-                  
-                    <div class="p-3 rounded-xl border border-slate-800/80 bg-slate-950/60 flex items-center justify-between gap-2">
-                      <div class="flex items-center gap-2.5">
-                        <span class="w-6 h-6 rounded-lg bg-slate-900 border border-slate-800 text-slate-500 font-display font-bold text-xs flex items-center justify-center">?</span>
-                        <div>
-                          <div class="h-3.5 w-28 rounded bg-slate-800/90 blur-[2px]"></div>
-                          <div class="h-2.5 w-20 rounded bg-slate-800/60 mt-1.5 blur-[2px]"></div>
-                        </div>
-                      </div>
-                      <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-900 text-slate-500 border border-slate-800">
-                        Joueur 2
-                      </span>
-                    </div>
-                  
-                    <div class="p-3 rounded-xl border border-slate-800/80 bg-slate-950/60 flex items-center justify-between gap-2">
-                      <div class="flex items-center gap-2.5">
-                        <span class="w-6 h-6 rounded-lg bg-slate-900 border border-slate-800 text-slate-500 font-display font-bold text-xs flex items-center justify-center">?</span>
-                        <div>
-                          <div class="h-3.5 w-28 rounded bg-slate-800/90 blur-[2px]"></div>
-                          <div class="h-2.5 w-20 rounded bg-slate-800/60 mt-1.5 blur-[2px]"></div>
-                        </div>
-                      </div>
-                      <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-900 text-slate-500 border border-slate-800">
-                        Joueur 3
-                      </span>
-                    </div>
-                  
-                </div>
-              </div>
-
-              <div class="relative z-10 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs">
-                <span class="text-slate-400 font-medium">Prochain match :</span>
-                <span class="font-bold text-indigo-300 truncate max-w-[190px]">Ronde 1 vs Équipe mystère #2</span>
-              </div>
-            </div>
-          
-            <div class="bg-slate-900/85 border border-indigo-500/35 rounded-2xl p-5 shadow-xl flex flex-col justify-between relative overflow-hidden">
-              <div class="absolute inset-0 bg-gradient-to-br from-indigo-500/[0.06] via-transparent to-purple-500/[0.06] pointer-events-none"></div>
-              
-              <div class="relative z-10">
-                <div class="flex items-center justify-between gap-2 pb-4 border-b border-slate-800/90">
-                  <div class="flex items-center gap-2">
-                    <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-slate-800 text-slate-400">
-                      #6 Suisse (0V - 0D)
-                    </span>
-                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
-                      Trio formé
-                    </span>
-                  </div>
-
-                  
-                    <button onclick="revealSingleTeam('t6')" class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-slate-950 font-extrabold text-xs transition flex items-center gap-1 shadow-md">
-                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
-                      Révéler
-                    </button>
-                  
-                </div>
-
-                <div class="mt-3 flex items-center gap-2.5">
-                  <div class="w-9 h-9 rounded-xl bg-indigo-500/20 border border-indigo-400/40 text-indigo-300 flex items-center justify-center shrink-0">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
-                  </div>
-                  <div>
-                    <h3 class="font-display text-2xl font-bold text-indigo-200 italic">Équipe mystère #6</h3>
-                    <p class="text-xs text-indigo-300/80 font-medium">Composition secrète — Révélation imminente</p>
-                  </div>
-                </div>
-
-                <!-- Blurred / Redacted Roster Slots -->
-                <div class="py-4 space-y-2.5 select-none">
-                  
-                    <div class="p-3 rounded-xl border border-slate-800/80 bg-slate-950/60 flex items-center justify-between gap-2">
-                      <div class="flex items-center gap-2.5">
-                        <span class="w-6 h-6 rounded-lg bg-slate-900 border border-slate-800 text-slate-500 font-display font-bold text-xs flex items-center justify-center">?</span>
-                        <div>
-                          <div class="h-3.5 w-28 rounded bg-slate-800/90 blur-[2px]"></div>
-                          <div class="h-2.5 w-20 rounded bg-slate-800/60 mt-1.5 blur-[2px]"></div>
-                        </div>
-                      </div>
-                      <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-900 text-slate-500 border border-slate-800">
-                        Joueur 1
-                      </span>
-                    </div>
-                  
-                    <div class="p-3 rounded-xl border border-slate-800/80 bg-slate-950/60 flex items-center justify-between gap-2">
-                      <div class="flex items-center gap-2.5">
-                        <span class="w-6 h-6 rounded-lg bg-slate-900 border border-slate-800 text-slate-500 font-display font-bold text-xs flex items-center justify-center">?</span>
-                        <div>
-                          <div class="h-3.5 w-28 rounded bg-slate-800/90 blur-[2px]"></div>
-                          <div class="h-2.5 w-20 rounded bg-slate-800/60 mt-1.5 blur-[2px]"></div>
-                        </div>
-                      </div>
-                      <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-900 text-slate-500 border border-slate-800">
-                        Joueur 2
-                      </span>
-                    </div>
-                  
-                    <div class="p-3 rounded-xl border border-slate-800/80 bg-slate-950/60 flex items-center justify-between gap-2">
-                      <div class="flex items-center gap-2.5">
-                        <span class="w-6 h-6 rounded-lg bg-slate-900 border border-slate-800 text-slate-500 font-display font-bold text-xs flex items-center justify-center">?</span>
-                        <div>
-                          <div class="h-3.5 w-28 rounded bg-slate-800/90 blur-[2px]"></div>
-                          <div class="h-2.5 w-20 rounded bg-slate-800/60 mt-1.5 blur-[2px]"></div>
-                        </div>
-                      </div>
-                      <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-900 text-slate-500 border border-slate-800">
-                        Joueur 3
-                      </span>
-                    </div>
-                  
-                </div>
-              </div>
-
-              <div class="relative z-10 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs">
-                <span class="text-slate-400 font-medium">Prochain match :</span>
-                <span class="font-bold text-indigo-300 truncate max-w-[190px]">Ronde 1 vs Équipe mystère #3</span>
-              </div>
-            </div>
-          </div>
+        <!-- Populated by JS -->
+      </div>
     </div>
 
   </div>
@@ -2498,11 +664,14 @@
       final: { scoreA: null, scoreB: null } // Winner SF1 vs Winner SF2 (Bo5)
     };
 
+    const DEFAULT_ORGA_PIN = '2026';
+
     let state = {
       teams: JSON.parse(JSON.stringify(DEFAULT_TEAMS)),
       swissMatches: JSON.parse(JSON.stringify(DEFAULT_SWISS_MATCHES)),
       playoffs: JSON.parse(JSON.stringify(DEFAULT_PLAYOFFS)),
-      readOnly: false,
+      orgaPin: DEFAULT_ORGA_PIN,
+      readOnly: true,
       activeTab: 'bracket',
       scheduleOpen: true,
       searchQuery: '',
@@ -2528,6 +697,7 @@
         if (parsed.teams) state.teams = normalizeTeams(parsed.teams);
         if (parsed.swissMatches) state.swissMatches = parsed.swissMatches;
         if (parsed.playoffs) state.playoffs = parsed.playoffs;
+        if (parsed.orgaPin) state.orgaPin = String(parsed.orgaPin);
         state.readOnly = true;
         renderAll();
         return;
@@ -2544,15 +714,16 @@
             state.teams = normalizeTeams(parsed.teams);
             state.swissMatches = parsed.swissMatches;
             state.playoffs = parsed.playoffs;
+            if (parsed.orgaPin) state.orgaPin = String(parsed.orgaPin);
             // Default to Player (read-only) mode when opening a shared link
             state.readOnly = true;
-            showToast('Tournoi chargé depuis le lien partagé (Mode Joueur).', 'info');
+            showToast('Tournoi chargé (Mode Joueur).', 'info');
           }
         } catch (e) {
           console.error('Erreur lors du décodage du lien partagé:', e);
         }
       } else {
-        // Load from localStorage
+        // Load from localStorage (always start in Player mode by default on public load)
         try {
           const saved = localStorage.getItem(STORAGE_KEY);
           if (saved) {
@@ -2560,7 +731,7 @@
             if (parsed.teams) state.teams = normalizeTeams(parsed.teams);
             if (parsed.swissMatches) state.swissMatches = parsed.swissMatches;
             if (parsed.playoffs) state.playoffs = parsed.playoffs;
-            if (typeof parsed.readOnly === 'boolean') state.readOnly = parsed.readOnly;
+            if (parsed.orgaPin) state.orgaPin = String(parsed.orgaPin);
           }
         } catch (e) {
           console.error('Erreur lecture localStorage:', e);
@@ -2576,7 +747,7 @@
           teams: state.teams,
           swissMatches: state.swissMatches,
           playoffs: state.playoffs,
-          readOnly: state.readOnly
+          orgaPin: state.orgaPin
         };
         localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
       } catch (e) {
@@ -2939,15 +1110,77 @@
     }
 
     function toggleMode() {
-      state.readOnly = !state.readOnly;
-      saveState();
-      renderAll();
-      showToast(
-        state.readOnly 
-          ? 'Mode Joueur activé : les scores sont verrouillés.' 
-          : 'Mode Organisateur activé : vous pouvez modifier les scores et équipes.',
-        'info'
-      );
+      if (state.readOnly) {
+        // Ask for PIN before granting Orga access
+        openPinModal();
+      } else {
+        state.readOnly = true;
+        renderAll();
+        showToast('Mode Joueur activé : accès Orga verrouillé.', 'info');
+      }
+    }
+
+    function openPinModal() {
+      const modal = document.getElementById('pin-modal');
+      const input = document.getElementById('orga-pin-input');
+      const err = document.getElementById('pin-error-msg');
+      input.value = '';
+      err.classList.add('hidden');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function closePinModal() {
+      const modal = document.getElementById('pin-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function submitOrgaPin(e) {
+      e.preventDefault();
+      const input = document.getElementById('orga-pin-input');
+      const err = document.getElementById('pin-error-msg');
+      if (input.value.trim() === state.orgaPin) {
+        state.readOnly = false;
+        closePinModal();
+        renderAll();
+        showToast('🔓 Mode Organisateur déverrouillé !', 'success');
+      } else {
+        err.classList.remove('hidden');
+        input.value = '';
+        input.focus();
+      }
+    }
+
+    function openChangePinModal() {
+      if (state.readOnly) return;
+      const modal = document.getElementById('confirm-modal');
+      document.getElementById('confirm-title').textContent = 'Modifier le code PIN Orga';
+      document.getElementById('confirm-message').innerHTML = `
+        <span class="block mb-3">Code PIN actuel : <strong class="text-cyan-400 font-mono">${escapeHtml(state.orgaPin)}</strong></span>
+        <input id="new-pin-field" type="text" maxlength="12" placeholder="Nouveau code PIN..." class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-xl px-3.5 py-2 text-sm font-mono text-white focus:outline-none" />
+      `;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      document.getElementById('confirm-cancel').onclick = () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      };
+
+      document.getElementById('confirm-ok').onclick = () => {
+        const val = document.getElementById('new-pin-field').value.trim();
+        if (val.length >= 3) {
+          state.orgaPin = val;
+          saveState();
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+          showToast(`Code PIN mis à jour (${val}). Pensez à re-télécharger le fichier HTML si vous mettez à jour GitHub.`, 'success');
+        } else {
+          showToast('Le code PIN doit contenir au moins 3 caractères.', 'warning');
+        }
+      };
     }
 
     function switchTab(tab) {
@@ -3016,7 +1249,8 @@
       const snapshot = {
         teams: state.teams,
         swissMatches: state.swissMatches,
-        playoffs: state.playoffs
+        playoffs: state.playoffs,
+        orgaPin: state.orgaPin
       };
       // Clone current HTML document and inject the current tournament snapshot
       const docClone = document.documentElement.cloneNode(true);
@@ -3259,8 +1493,8 @@
       if (state.readOnly) {
         modeBtn.className = 'px-3.5 py-2 rounded-xl border border-amber-500/40 bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 text-xs sm:text-sm font-semibold transition flex items-center gap-2';
         modeBtn.innerHTML = `
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
-          <span>Mode Joueur (Lecture)</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          <span>Accès Orga (PIN)</span>
         `;
         resetBtn.classList.add('hidden');
         readonlyBanner.classList.remove('hidden');
@@ -3831,62 +2065,5 @@
     // Start app
     window.addEventListener('DOMContentLoaded', init);
   </script>
-
-
-      <script>
-        (function() {
-          // The root element's background fills the whole page. As in CSS,
-          // the body's background is used when the root element has none.
-          function getPageBackgroundColor() {
-            var docStyle = window.getComputedStyle(document.documentElement);
-            var color = docStyle.backgroundColor;
-            if ((color === 'rgba(0, 0, 0, 0)' || color === 'transparent') &&
-                docStyle.backgroundImage === 'none' && document.body) {
-              color = window.getComputedStyle(document.body).backgroundColor;
-            }
-            return color || '';
-          }
-
-          var lastReportedColor = '';
-          function reportBackgroundColor() {
-            try {
-              var color = getPageBackgroundColor();
-              if (color === lastReportedColor) return;
-              lastReportedColor = color;
-              window.parent.postMessage({
-                type: 'ATARI_CODE_EMBED_BACKGROUND_COLOR',
-                backgroundColor: color
-              }, '*');
-            } catch (e) {}
-          }
-
-          // The page background usually changes through an attribute on html
-          // or body (for example a theme class), a style sheet in head, or the
-          // system color scheme.
-          if (typeof MutationObserver !== 'undefined') {
-            var observer = new MutationObserver(reportBackgroundColor);
-            observer.observe(document.documentElement, {attributes: true});
-            if (document.body) {
-              observer.observe(document.body, {attributes: true});
-            }
-            if (document.head) {
-              observer.observe(document.head, {
-                attributes: true,
-                childList: true,
-                subtree: true,
-                characterData: true
-              });
-            }
-          }
-          var colorSchemeQuery =
-              window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
-          if (colorSchemeQuery && colorSchemeQuery.addEventListener) {
-            colorSchemeQuery.addEventListener('change', reportBackgroundColor);
-          }
-          window.addEventListener('load', reportBackgroundColor);
-          window.addEventListener('transitionend', reportBackgroundColor);
-          window.addEventListener('animationend', reportBackgroundColor);
-          reportBackgroundColor();
-        })();
-      </script>
-    </body></html>
+</body>
+</html>
